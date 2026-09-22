@@ -1,0 +1,22 @@
+{
+  "name": "alls-well-studio",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "export": "sanity dataset export production backups/production.tar.gz --overwrite"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.2.2",
+    "@sanity/orderable-document-list": "^2.0.24",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanity": "^6.16.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.8.3"
+  }
+}

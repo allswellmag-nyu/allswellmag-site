@@ -1,0 +1,87 @@
+import { LINKS } from "@/lib/links";
+import { OutlineButton } from "@/components/ui-bits";
+import { PageMeta } from "@/components/page-meta";
+import { reveal } from "@/lib/reveal";
+import { QUERIES, sanityImg, useSanityQuery, type EBoardMember } from "@/lib/sanity";
+import { CardSkeletons, EmptyNote } from "@/components/content-state";
+
+export default function EBoard() {
+  const { data: members, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
+
+  return (
+    <div>
+      <PageMeta
+        title="E-Board — All's Well"
+        description="Meet the All's Well e-board and coffee chat us to learn how to get involved."
+        ogDescription="Meet the All's Well e-board."
+      />
+      <section className="mx-auto max-w-[1400px] px-8 pb-10 pt-16">
+        <h1 className="text-center text-5xl font-bold uppercase tracking-tight lg:text-6xl">
+          Meet the{" "}
+          <span className="font-display italic capitalize tracking-[-0.05em] text-brand">
+            All&apos;s Well
+          </span>{" "}
+          E-Board
+        </h1>
+
+        <div className="mt-16 grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
+          {error ? (
+            <EmptyNote>The e-board couldn't load. Please refresh the page.</EmptyNote>
+          ) : !members ? (
+            <CardSkeletons count={6} />
+          ) : members.length === 0 ? (
+            <EmptyNote>Meet the e-board here soon.</EmptyNote>
+          ) : (
+            members.map((m, i) => (
+              <article key={m._id} {...reveal(i % 3)}>
+                <div className="img-frame">
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    {...sanityImg(m.photo, 4 / 5)}
+                    alt={m.photo.alt ?? m.name}
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <h3 className="mt-5 text-xl font-bold">{m.position}</h3>
+                <p className="mt-1 text-lg">
+                  {m.name}
+                  {m.email && (
+                    <>
+                      {" | "}
+                      <a href={`mailto:${m.email}`} className="link-underline">
+                        {m.email}
+                      </a>
+                    </>
+                  )}
+                </p>
+                {m.bio && <p className="mt-1 text-lg italic leading-snug">{m.bio}</p>}
+              </article>
+            ))
+          )}
+        </div>
+      </section>
+
+      <section className="mt-10 grid grid-cols-1 lg:grid-cols-2">
+        <div className="group overflow-hidden">
+          <img
+            decoding="async"
+            loading="lazy"
+            src="/images/eboard-group.jpg"
+            alt="Group of e-board members"
+            className="h-full min-h-[380px] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
+        </div>
+        <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
+          <h2 className="max-w-[16ch] text-4xl font-bold leading-tight tracking-tight lg:text-5xl">
+            Coffee chat our e-board to learn how <span className="italic">you</span> can get
+            involved
+          </h2>
+          <div className="mt-8">
+            <OutlineButton href={LINKS.interestForm}>COFFEE CHAT FORM</OutlineButton>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
