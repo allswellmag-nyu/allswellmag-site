@@ -1,0 +1,11 @@
+node_modules
+*.nosync
+studio/node_modules
+dist
+.env
+.env.*
+!.env.example
+.tanstack
+studio/.sanity
+studio/dist
+studio/backups
