@@ -39,3 +39,6 @@ studio/dist
 studio/.sanity
 studio/backups
 .tanstack
+
+# iCloud: keep installed packages out of Desktop sync (node_modules is a symlink to these)
+*.nosync

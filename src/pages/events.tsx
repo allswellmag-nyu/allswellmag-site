@@ -1,5 +1,6 @@
 import { EventRow } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
+import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 
 export default function Events() {
@@ -11,16 +12,15 @@ export default function Events() {
         ogDescription="What is happening at All's Well."
       />
       <section className="relative overflow-hidden">
-        <img
-          decoding="async"
-          src="/images/events-hero.jpg"
-          alt="Group of women laughing"
-          className="hero-settle h-[420px] w-full object-cover lg:h-[520px]"
+        <PagePhoto
+          slot="eventsHero"
+          sizes="100vw"
+          className="hero-settle w-full max-lg:hero-fill lg:h-[520px]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[oklch(0.2_0.03_240/0.55)] via-[oklch(0.2_0.03_240/0.12)] to-transparent" />
+        <div className="hero-scrim" />
         <h1
           {...reveal(1)}
-          className="absolute bottom-[22%] left-0 w-full px-8 text-4xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:px-[5%] lg:text-6xl"
+          className="absolute bottom-10 left-0 w-full px-8 text-4xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:px-[5%] lg:text-6xl lg:bottom-[22%]"
         >
           What is happening at{" "}
           <span className="font-display italic capitalize tracking-[-0.05em] text-brand">

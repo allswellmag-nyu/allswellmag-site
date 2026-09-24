@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@sanity/client";
-import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
+import {
+  createImageUrlBuilder,
+  type SanityImageObject,
+  type SanityImageSource,
+} from "@sanity/image-url";
 
 // Content is edited by the e-board in Sanity Studio (see studio/). The dataset is public,
 // so the site reads published documents straight from Sanity's CDN with no token.
@@ -32,12 +36,21 @@ export type EBoardMember = {
   photo: SanityImage;
 };
 
+// Field names of the single "Page Photos" document (studio/schemaTypes/pagePhotos.ts).
+export type PagePhotoSlot =
+  "homeHero" | "aboutHero" | "eventsHero" | "interviewsHero" | "eboardGroup" | "getInvolved";
+
+export type PagePhoto = SanityImageObject & { alt?: string };
+
+export type PagePhotos = Partial<Record<PagePhotoSlot, PagePhoto>>;
+
 const interviewFields = `_id, title, author, url, cover`;
 
 export const QUERIES = {
   interviews: `*[_type == "interview" && hidden != true] | order(orderRank) { ${interviewFields} }`,
   latestInterviews: `*[_type == "interview" && hidden != true] | order(publishedAt desc, orderRank)[0...3] { ${interviewFields} }`,
   eboard: `*[_type == "eboardMember" && active != false] | order(orderRank) { _id, name, position, email, bio, photo }`,
+  pagePhotos: `*[_id == "pagePhotos"][0] { homeHero, aboutHero, eventsHero, interviewsHero, eboardGroup, getInvolved }`,
 } as const;
 
 // Props for an <img> of a Sanity image cropped to `aspect` (width / height), honoring the
@@ -56,6 +69,27 @@ export function sanityImg(image: SanityImage, aspect: number) {
     srcSet: [400, 800, 1200].map((w) => `${url(w)} ${w}w`).join(", "),
     sizes: "(min-width: 768px) 33vw, 100vw",
   };
+}
+
+// Props for an <img> of a Sanity image that fills a frame of any shape with object-cover
+// (heroes change shape between phones and laptops, so a fixed-aspect crop won't do). The CDN
+// applies the editor's crop, and the hotspot becomes the object-position so it stays in view.
+export function sanityCoverImg(image: PagePhoto, sizes: string) {
+  const url = (w: number) => builder.image(image).width(w).fit("max").auto("format").url();
+  return {
+    src: url(1280),
+    srcSet: [640, 960, 1280, 1920, 2560].map((w) => `${url(w)} ${w}w`).join(", "),
+    sizes,
+    style: { objectPosition: hotspotPosition(image) },
+  };
+}
+
+// The hotspot is stored relative to the uncropped original; re-measure it within the crop.
+function hotspotPosition({ hotspot, crop }: PagePhoto) {
+  if (!hotspot) return "50% 50%";
+  const { top = 0, bottom = 0, left = 0, right = 0 } = crop ?? {};
+  const pct = (n: number) => `${Math.round(Math.min(1, Math.max(0, n)) * 100)}%`;
+  return `${pct((hotspot.x - left) / (1 - left - right))} ${pct((hotspot.y - top) / (1 - top - bottom))}`;
 }
 
 // Results are cached for the page session so moving between pages doesn't re-show loading states.

@@ -1,6 +1,7 @@
 import { LINKS } from "@/lib/links";
 import { OutlineButton, PillButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
+import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 
 export default function GetInvolved() {
@@ -11,26 +12,30 @@ export default function GetInvolved() {
         description="Join the All's Well community: coffee chat our e-board and subscribe to our Substack."
         ogDescription="Join the All's Well community."
       />
+      {/* Laid out like the home hero: heading on a screen-filling photo on phones. */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-8 py-20 lg:pl-[6%] lg:pr-12">
-          <h1 {...reveal(0)} className="heading-xl max-w-[14ch] uppercase">
+        <div className="contents lg:flex lg:flex-col lg:justify-center lg:py-20 lg:pl-[6%] lg:pr-12">
+          <h1
+            {...reveal(0)}
+            className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[14ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
+          >
             Get involved with All&apos;s Well
           </h1>
-          <p {...reveal(1)} className="mt-5 max-w-md text-xl leading-snug">
+          <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
             Connecting students with industry professionals
           </p>
-          <div {...reveal(2)} className="mt-8 flex flex-wrap gap-4">
+          <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
             <PillButton href={LINKS.interestForm}>COFFEE CHAT FORM</PillButton>
             <PillButton href={LINKS.substack}>SUBSTACK</PillButton>
           </div>
         </div>
-        <div className="overflow-hidden">
-          <img
-            decoding="async"
-            src="/images/eboard-group.jpg"
-            alt="All's Well community"
-            className="hero-settle h-full min-h-[360px] w-full object-cover"
+        <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2">
+          <PagePhoto
+            slot="getInvolved"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="hero-settle h-full min-h-[360px] w-full"
           />
+          <div className="hero-scrim lg:hidden" />
         </div>
       </section>
 

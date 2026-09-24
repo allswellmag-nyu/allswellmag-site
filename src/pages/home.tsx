@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { PillButton, EventRow } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
+import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
@@ -17,26 +18,30 @@ export default function Home() {
         description="All's Well is a beauty and wellness interview magazine connecting students with industry professionals."
         ogDescription="Connecting students with beauty and wellness industry professionals."
       />
-      {/* Hero */}
+      {/* Hero: text beside the photo from lg. On phones the text wrapper dissolves so the
+          heading sits on a screen-filling photo, with the rest just below it. */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-8 py-16 lg:pl-[6%] lg:pr-12">
-          <h1 {...reveal(0)} className="heading-xl max-w-[16ch] uppercase">
+        <div className="contents lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pl-[6%] lg:pr-12">
+          <h1
+            {...reveal(0)}
+            className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
+          >
             A beauty and wellness interview magazine
           </h1>
-          <p {...reveal(1)} className="mt-5 max-w-md text-xl leading-snug">
+          <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
             Connecting students with industry professionals
           </p>
-          <div {...reveal(2)} className="mt-8">
+          <div {...reveal(2)} className="mx-8 mb-16 mt-8 lg:m-0 lg:mt-8">
             <PillButton href="/get-involved">GET INVOLVED</PillButton>
           </div>
         </div>
-        <div className="min-h-[360px] overflow-hidden lg:min-h-[640px]">
-          <img
-            decoding="async"
-            src="/images/hero-home.jpg"
-            alt="Model applying a beauty product"
-            className="hero-settle size-full object-cover"
+        <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2 lg:min-h-[640px]">
+          <PagePhoto
+            slot="homeHero"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="hero-settle size-full"
           />
+          <div className="hero-scrim lg:hidden" />
         </div>
       </section>
 

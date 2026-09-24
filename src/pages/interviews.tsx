@@ -1,6 +1,7 @@
 import { LINKS, external } from "@/lib/links";
 import { OutlineButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
+import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
@@ -15,19 +16,28 @@ export default function Interviews() {
         description="Read all of our beauty and wellness interviews on the All's Well Substack."
         ogDescription="Read all of our interviews on the All's Well Substack."
       />
-      <section className="relative overflow-hidden">
-        <img
-          decoding="async"
-          src="/images/substack-banner.jpg"
-          alt="Model in bed with eye patches"
-          className="hero-settle h-[320px] w-full object-cover lg:h-[380px]"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/25 to-transparent" />
-        <div {...reveal(1)} className="absolute inset-0 flex items-center gap-10 px-8 lg:px-[6%]">
-          <h1 className="max-w-[14ch] text-4xl font-bold uppercase leading-[1.05] tracking-tight lg:text-5xl">
+      {/* Title and button float over a wide banner from lg. On phones the photo fills the
+          screen with the title on it, and the button sits just below. */}
+      <section className="relative grid">
+        <div className="relative col-start-1 row-start-1 overflow-hidden">
+          <PagePhoto
+            slot="interviewsHero"
+            sizes="100vw"
+            className="hero-settle w-full max-lg:hero-fill lg:h-[380px]"
+          />
+          <div className="hero-scrim lg:hidden" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/25 to-transparent max-lg:hidden" />
+        </div>
+        <div className="contents lg:absolute lg:inset-0 lg:flex lg:items-center lg:gap-10 lg:px-[6%]">
+          <h1
+            {...reveal(1)}
+            className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[14ch] self-end text-4xl font-bold uppercase leading-[1.05] tracking-tight text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-5xl lg:text-foreground lg:drop-shadow-none"
+          >
             Read all our interviews on Substack
           </h1>
-          <OutlineButton href={LINKS.substack}>SUBSTACK</OutlineButton>
+          <div {...reveal(2)} className="mx-8 mt-10 shrink-0 lg:m-0">
+            <OutlineButton href={LINKS.substack}>SUBSTACK</OutlineButton>
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { LINKS } from "@/lib/links";
 import { OutlineButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
+import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, type EBoardMember } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
@@ -64,12 +65,11 @@ export default function EBoard() {
 
       <section className="mt-10 grid grid-cols-1 lg:grid-cols-2">
         <div className="group overflow-hidden">
-          <img
-            decoding="async"
-            loading="lazy"
-            src="/images/eboard-group.jpg"
-            alt="Group of e-board members"
-            className="h-full min-h-[380px] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          <PagePhoto
+            slot="eboardGroup"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            lazy
+            className="aspect-[4/5] w-full transition-transform lg:aspect-auto lg:h-full lg:min-h-[380px] duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         </div>
         <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">

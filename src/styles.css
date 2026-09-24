@@ -239,6 +239,26 @@
   animation: hero-settle 1.8s var(--ease-out-expo) both;
 }
 
+/* A page's top photo filling a phone screen below the 77px sticky header (used as
+   max-lg:hero-fill). svh is the height with the browser toolbars showing, so none of it hides. */
+@utility hero-fill {
+  height: calc(100svh - 77px);
+  min-height: 28rem;
+}
+
+/* Navy fade up from the bottom of a hero photo so white text on it stays readable. */
+@utility hero-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    oklch(0.2 0.03 240 / 0.55),
+    oklch(0.2 0.03 240 / 0.12) 50%,
+    transparent
+  );
+}
+
 /* Scroll reveal: elements with data-reveal fade up once they enter the viewport
    (the observer lives in App.tsx's Layout). */
 [data-reveal] {
