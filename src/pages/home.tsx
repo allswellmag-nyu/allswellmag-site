@@ -7,6 +7,7 @@ import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { OurWork } from "@/components/our-work";
 
 export default function Home() {
   const { data: interviews, error } = useSanityQuery<Interview[]>(QUERIES.latestInterviews);
@@ -14,9 +15,9 @@ export default function Home() {
   return (
     <div>
       <PageMeta
-        title="All's Well — A Beauty and Wellness Interview Magazine"
-        description="All's Well is a beauty and wellness interview magazine connecting students with industry professionals."
-        ogDescription="Connecting students with beauty and wellness industry professionals."
+        title="All's Well — NYU's Beauty & Wellness Media and Networking Organization"
+        description="All's Well is the first organization at NYU dedicated to the beauty and wellness industries, connecting students with the founders, executives, and experts shaping them."
+        ogDescription="NYU's beauty and wellness media and networking organization."
       />
       {/* Hero: text beside the photo from lg. On phones the text wrapper dissolves so the
           heading sits on a screen-filling photo, with the rest just below it. */}
@@ -26,13 +27,15 @@ export default function Home() {
             {...reveal(0)}
             className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
           >
-            A beauty and wellness interview magazine
+            NYU&apos;s beauty &amp; wellness media and networking organization
           </h1>
           <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
-            Connecting students with industry professionals
+            The first organization at NYU dedicated to the beauty and wellness industries.
           </p>
-          <div {...reveal(2)} className="mx-8 mb-16 mt-8 lg:m-0 lg:mt-8">
-            <PillButton href="/get-involved">GET INVOLVED</PillButton>
+          <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
+            <PillButton href="/get-involved">JOIN US</PillButton>
+            <PillButton href="/interviews">OUR WORK</PillButton>
+            <PillButton href={LINKS.instagram}>FOLLOW US @ALLSWELLMAG</PillButton>
           </div>
         </div>
         <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2 lg:min-h-[640px]">
@@ -45,21 +48,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Mission / What we do */}
+      {/* Intro */}
+      <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-20 text-center">
+        <p className="text-2xl leading-snug lg:text-3xl">
+          The beauty and wellness industries are worth trillions combined. The talent trying to
+          break into them is extraordinary. The access most students have to either? Almost none.
+        </p>
+        <p className="mx-auto mt-8 max-w-2xl text-base leading-snug">
+          All&apos;s Well brings you straight to the founders, executives, and experts shaping these
+          industries right now, so you know how to stand out, avoid mistakes, and build something
+          lasting.
+        </p>
+      </section>
+
+      {/* About / Mission */}
       <section className="bg-section">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-8 py-20 text-center md:grid-cols-2">
           {[
-            { title: "OUR MISSION", to: "/about" },
-            { title: "WHAT WE DO", to: "/about" },
+            {
+              title: "WE SAW A GAP. WE FILLED IT.",
+              body: "NYU has nearly 30,000 undergraduate students and, until now, no organization dedicated to the beauty and wellness industries. That changes with All's Well.",
+            },
+            {
+              title: "YOUR WAY IN.",
+              body: "All's Well gives NYU students a real foothold in the beauty and wellness industries before they graduate, through interviews, events, and community.",
+            },
           ].map((block, i) => (
             <div key={i} {...reveal(i)} className="flex flex-col items-center">
-              <h2 className="text-4xl font-bold tracking-tight">{block.title}</h2>
-              <p className="mt-6 max-w-md text-base leading-snug">
-                Insert short mission statement. Connecting students with industry professionals.
-                Insert short mission statement. Connecting students with industry professionals.
-              </p>
+              <h2 className="max-w-[14ch] text-4xl font-bold tracking-tight">{block.title}</h2>
+              <p className="mt-6 max-w-md text-base leading-snug">{block.body}</p>
               <Link
-                to={block.to}
+                to="/about"
                 className="group mt-7 inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
               >
                 LEARN MORE{" "}
@@ -115,13 +134,15 @@ export default function Home() {
           Stay in the loop. Subscribe to our <span className="italic">Substack</span>
         </h2>
         <p className="mt-6 max-w-xl text-base leading-snug">
-          Small catching description of the All&apos;s Well Substack. Example: &ldquo;Follow our
-          Substack to get our latest interviews, updates, and more&rdquo;
+          Our interviews live on Substack. Follow along for career pathways from industry
+          professionals and honest perspectives on what actually works.
         </p>
         <div className="mt-8">
           <PillButton href={LINKS.substack}>SUBSTACK</PillButton>
         </div>
       </section>
+
+      <OurWork />
 
       {/* Upcoming events */}
       <section className="bg-section">

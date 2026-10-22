@@ -5,6 +5,7 @@ import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { OurWork } from "@/components/our-work";
 
 export default function Interviews() {
   const { data: interviews, error } = useSanityQuery<Interview[]>(QUERIES.interviews);
@@ -40,6 +41,8 @@ export default function Interviews() {
           </div>
         </div>
       </section>
+
+      <OurWork />
 
       <section className="mx-auto max-w-[1400px] px-8 py-20">
         <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-3">
