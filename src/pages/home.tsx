@@ -5,12 +5,13 @@ import { PillButton, EventRow } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
+import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { OurWork } from "@/components/our-work";
 
 export default function Home() {
   const { data: interviews, error } = useSanityQuery<Interview[]>(QUERIES.latestInterviews);
+  const copy = useSiteCopy();
 
   return (
     <div>
@@ -27,10 +28,10 @@ export default function Home() {
             {...reveal(0)}
             className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
           >
-            NYU&apos;s beauty &amp; wellness media and networking organization
+            {copy.homeHeading}
           </h1>
           <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
-            The first organization at NYU dedicated to the beauty and wellness industries.
+            {copy.homeSubheading}
           </p>
           <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
             <PillButton href="/get-involved">JOIN US</PillButton>
@@ -50,32 +51,21 @@ export default function Home() {
 
       {/* Intro */}
       <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-20 text-center">
-        <p className="text-2xl leading-snug lg:text-3xl">
-          The beauty and wellness industries are worth trillions combined. The talent trying to
-          break into them is extraordinary. The access most students have to either? Almost none.
-        </p>
-        <p className="mx-auto mt-8 max-w-2xl text-base leading-snug">
-          All&apos;s Well brings you straight to the founders, executives, and experts shaping these
-          industries right now, so you know how to stand out, avoid mistakes, and build something
-          lasting.
-        </p>
+        <p className="text-2xl leading-snug lg:text-3xl">{copy.homeIntroLead}</p>
+        <p className="mx-auto mt-8 max-w-2xl text-base leading-snug">{copy.homeIntroBody}</p>
       </section>
 
       {/* About / Mission */}
       <section className="bg-section">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-8 py-20 text-center md:grid-cols-2">
           {[
-            {
-              title: "WE SAW A GAP. WE FILLED IT.",
-              body: "NYU has nearly 30,000 undergraduate students and, until now, no organization dedicated to the beauty and wellness industries. That changes with All's Well.",
-            },
-            {
-              title: "YOUR WAY IN.",
-              body: "All's Well gives NYU students a real foothold in the beauty and wellness industries before they graduate, through interviews, events, and community.",
-            },
+            { title: copy.homeAboutTitle, body: copy.homeAboutBody },
+            { title: copy.homeMissionTitle, body: copy.homeMissionBody },
           ].map((block, i) => (
             <div key={i} {...reveal(i)} className="flex flex-col items-center">
-              <h2 className="max-w-[14ch] text-4xl font-bold tracking-tight">{block.title}</h2>
+              <h2 className="max-w-[14ch] text-4xl font-bold uppercase tracking-tight">
+                {block.title}
+              </h2>
               <p className="mt-6 max-w-md text-base leading-snug">{block.body}</p>
               <Link
                 to="/about"
@@ -133,10 +123,7 @@ export default function Home() {
         <h2 className="heading-lg uppercase">
           Stay in the loop. Subscribe to our <span className="italic">Substack</span>
         </h2>
-        <p className="mt-6 max-w-xl text-base leading-snug">
-          Our interviews live on Substack. Follow along for career pathways from industry
-          professionals and honest perspectives on what actually works.
-        </p>
+        <p className="mt-6 max-w-xl text-base leading-snug">{copy.homeSubstack}</p>
         <div className="mt-8">
           <PillButton href={LINKS.substack}>SUBSTACK</PillButton>
         </div>

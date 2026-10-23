@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Link,
   Outlet,
@@ -10,6 +10,7 @@ import {
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { QUERIES, useSanityQuery } from "@/lib/sanity";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import Events from "@/pages/events";
@@ -48,10 +49,19 @@ function Layout() {
     };
   }, [pathname]);
 
+  // Hold the page until the site's text arrives so edited copy doesn't replace the bundled
+  // copy mid-read. On error, or if Sanity is slow (its client retries), show the bundled copy.
+  const { loading } = useSanityQuery(QUERIES.siteCopy);
+  const [gaveUp, setGaveUp] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setGaveUp(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <SiteHeader />
-      <Outlet />
+      {loading && !gaveUp ? <div aria-hidden="true" className="min-h-screen" /> : <Outlet />}
       <SiteFooter />
     </>
   );

@@ -1,0 +1,66 @@
+// The site's text, shown until the "Site Text" document loads from Sanity (or if it can't be
+// reached), and for any field an editor leaves empty. Field names must match
+// studio/schemaTypes/siteCopy.ts. Keep this file free of imports: the seed script reads it too.
+export const DEFAULT_COPY = {
+  homeHeading: "NYU's beauty & wellness media and networking organization",
+  homeSubheading: "The first organization at NYU dedicated to the beauty and wellness industries.",
+  homeIntroLead:
+    "The beauty and wellness industries are worth trillions combined. The talent trying to break into them is extraordinary. The access most students have to either? Almost none.",
+  homeIntroBody:
+    "All's Well brings you straight to the founders, executives, and experts shaping these industries right now, so you know how to stand out, avoid mistakes, and build something lasting.",
+  homeAboutTitle: "We saw a gap. We filled it.",
+  homeAboutBody:
+    "NYU has nearly 30,000 undergraduate students and, until now, no organization dedicated to the beauty and wellness industries. That changes with All's Well.",
+  homeMissionTitle: "Your way in.",
+  homeMissionBody:
+    "All's Well gives NYU students a real foothold in the beauty and wellness industries before they graduate, through interviews, events, and community.",
+  homeSubstack:
+    "Our interviews live on Substack. Follow along for career pathways from industry professionals and honest perspectives on what actually works.",
+
+  aboutHeading: "We saw a gap. We filled it.",
+  aboutBody: [
+    "NYU has nearly 30,000 undergraduate students — and until now, no organization dedicated to the beauty and wellness industries.",
+    "The wellness industry is worth $6.8 trillion. The beauty industry is worth $625 billion. They're two of the fastest-growing, most dynamic industries in the world, yet NYU had no space for students who wanted to break into them. No club. No community. No pipeline.",
+  ],
+  aboutHighlight: "That changes with All's Well.",
+  aboutClosing: [
+    "Founded in Spring 2026 by Veronica DeMornay-O'Neal, All's Well is NYU's beauty and wellness media and networking organization. We connect ambitious students with real professionals, real opportunities, and real experience in the beauty and wellness space.",
+  ],
+  missionHeading: "Your way in.",
+  missionBody: [
+    "All's Well gives NYU students a real foothold in the beauty and wellness industries before they graduate.",
+    "Through interviews, events, and community, we connect students directly with the founders, creators, and leaders shaping these industries right now. Whether you're building a career in journalism, marketing, brand strategy, or product development, All's Well is where that journey starts.",
+  ],
+
+  workIntro: "We've interviewed founders and professionals recognized by:",
+  workRecognizedBy: [
+    "Vogue Business",
+    "Forbes 30 Under 30",
+    "Time",
+    "The Wall Street Journal",
+    "Cosmopolitan",
+  ],
+  workBrands: [
+    "L'Oréal Groupe",
+    "Tarte Cosmetics",
+    "Fazit Beauty",
+    "e.l.f. Beauty",
+    "ELLE Magazine",
+    "and more",
+  ],
+  workSubstack: "Our interviews live on Substack and cover the two things readers come back for:",
+  workFocus: [
+    {
+      _key: "careers",
+      title: "Career pathways",
+      body: "How industry professionals broke in, built their careers, and what they wish they'd known.",
+    },
+    {
+      _key: "efficacy",
+      title: "Product and treatment efficacy",
+      body: "Honest, informed perspectives on what actually works.",
+    },
+  ] as { _key: string; title: string; body: string }[],
+};
+
+export type SiteCopy = typeof DEFAULT_COPY;

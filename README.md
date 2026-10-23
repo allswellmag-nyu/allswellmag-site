@@ -3,7 +3,8 @@
 A beauty and wellness interview magazine site. Single-page app built with Vite, React,
 React Router, and Tailwind CSS. Pages live in `src/pages/`; routes are declared in `src/App.tsx`.
 
-Interviews, e-board members, and the big photo on each page are edited by the e-board in **Sanity Studio**
+Interviews, e-board members, the big photo on each page, and the text on the Home and About pages
+and the "Our Work" section are edited by the e-board in **Sanity Studio**
 (https://allswell.sanity.studio). The site reads published content from Sanity's public
 CDN in the browser (`src/lib/sanity.ts`), so content changes never need a redeploy.
 

@@ -5,6 +5,7 @@ import {
   type SanityImageObject,
   type SanityImageSource,
 } from "@sanity/image-url";
+import { DEFAULT_COPY, type SiteCopy } from "@/lib/default-copy";
 
 // Content is edited by the e-board in Sanity Studio (see studio/). The dataset is public,
 // so the site reads published documents straight from Sanity's CDN with no token.
@@ -51,6 +52,7 @@ export const QUERIES = {
   latestInterviews: `*[_type == "interview" && hidden != true] | order(publishedAt desc, orderRank)[0...3] { ${interviewFields} }`,
   eboard: `*[_type == "eboardMember" && active != false] | order(orderRank) { _id, name, position, email, bio, photo }`,
   pagePhotos: `*[_id == "pagePhotos"][0] { homeHero, aboutHero, eventsHero, interviewsHero, eboardGroup, getInvolved }`,
+  siteCopy: `*[_id == "siteCopy"][0]`,
 } as const;
 
 // Props for an <img> of a Sanity image cropped to `aspect` (width / height), honoring the
@@ -117,4 +119,16 @@ export function useSanityQuery<T>(query: string) {
   }, [query]);
 
   return { data, error, loading: data === undefined && !error };
+}
+
+// The site's text from the "Site Text" document, with the bundled copy filling any gaps.
+// Layout holds the page until this has loaded, so pages never flash the old text.
+export function useSiteCopy(): SiteCopy {
+  const { data } = useSanityQuery<Partial<SiteCopy> | null>(QUERIES.siteCopy);
+  const copy = { ...DEFAULT_COPY };
+  for (const [key, value] of Object.entries(data ?? {})) {
+    const empty = value == null || value === "" || (Array.isArray(value) && value.length === 0);
+    if (key in copy && !empty) Object.assign(copy, { [key]: value });
+  }
+  return copy;
 }
