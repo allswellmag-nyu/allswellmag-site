@@ -5,8 +5,9 @@ import { PillButton, EventRow } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type Interview } from "@/lib/sanity";
+import { QUERIES, useSanityQuery, useSiteCopy, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
 import { OurWork } from "@/components/our-work";
 
 export default function Home() {
@@ -89,35 +90,27 @@ export default function Home() {
           {error ? (
             <EmptyNote>Interviews couldn't load. Please refresh the page.</EmptyNote>
           ) : !interviews ? (
-            <CardSkeletons />
+            <CardSkeletons frame={COVER_FRAME} />
           ) : interviews.length === 0 ? (
             <EmptyNote>New interviews are coming soon.</EmptyNote>
           ) : (
             interviews.map((item, i) => (
-              <article key={item._id} {...reveal(i)}>
-                <div className="img-frame">
-                  {item.cover && (
-                    <img
-                      decoding="async"
-                      loading="lazy"
-                      {...sanityImg(item.cover, 4 / 5)}
-                      alt={item.cover.alt ?? ""}
-                      className="aspect-[4/5] w-full object-cover"
-                    />
-                  )}
-                </div>
-                <h3 className="mt-5 max-w-[18ch] text-xl font-bold leading-tight">{item.title}</h3>
-                {item.author && <p className="mt-2 text-base">{item.author}</p>}
-                <Link
-                  to="/interviews"
-                  className="link-underline mt-2 inline-block text-sm font-bold tracking-wide"
-                >
-                  READ MORE
-                </Link>
-              </article>
+              <div key={item._id} {...reveal(i)}>
+                <InterviewCard interview={item} sizes="(min-width: 768px) 33vw, 100vw" />
+              </div>
             ))
           )}
         </div>
+        <Link
+          to="/interviews"
+          className="group mt-10 inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
+        >
+          SEE ALL INTERVIEWS{" "}
+          <ArrowRight
+            className="size-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+            strokeWidth={1.25}
+          />
+        </Link>
       </section>
 
       {/* Substack */}
