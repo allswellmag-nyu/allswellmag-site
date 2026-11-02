@@ -25,7 +25,8 @@ export type Interview = {
   title: string;
   author?: string;
   url?: string;
-  cover: SanityImage;
+  publishedAt?: string;
+  cover: (SanityImageObject & { alt?: string }) | null;
 };
 
 export type EBoardMember = {
@@ -45,7 +46,9 @@ export type PagePhoto = SanityImageObject & { alt?: string };
 
 export type PagePhotos = Partial<Record<PagePhotoSlot, PagePhoto>>;
 
-const interviewFields = `_id, title, author, url, cover`;
+// Covers come without their crop and hotspot: they have the interviewee's name baked in,
+// so they're always shown whole, even if an editor saved a crop before the tool was removed.
+const interviewFields = `_id, title, author, url, publishedAt, "cover": cover{ asset, alt }`;
 
 export const QUERIES = {
   interviews: `*[_type == "interview" && hidden != true] | order(orderRank) { ${interviewFields} }`,
@@ -57,7 +60,11 @@ export const QUERIES = {
 
 // Props for an <img> of a Sanity image cropped to `aspect` (width / height), honoring the
 // hotspot editors set in the Studio. Sanity's CDN resizes and picks webp/avif per browser.
-export function sanityImg(image: SanityImage, aspect: number) {
+export function sanityImg(
+  image: SanityImage,
+  aspect: number,
+  sizes = "(min-width: 768px) 33vw, 100vw",
+) {
   const url = (w: number) =>
     builder
       .image(image)
@@ -69,7 +76,7 @@ export function sanityImg(image: SanityImage, aspect: number) {
   return {
     src: url(800),
     srcSet: [400, 800, 1200].map((w) => `${url(w)} ${w}w`).join(", "),
-    sizes: "(min-width: 768px) 33vw, 100vw",
+    sizes,
   };
 }
 

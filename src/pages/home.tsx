@@ -96,13 +96,15 @@ export default function Home() {
             interviews.map((item, i) => (
               <article key={item._id} {...reveal(i)}>
                 <div className="img-frame">
-                  <img
-                    decoding="async"
-                    loading="lazy"
-                    {...sanityImg(item.cover, 4 / 5)}
-                    alt={item.cover.alt ?? ""}
-                    className="aspect-[4/5] w-full object-cover"
-                  />
+                  {item.cover && (
+                    <img
+                      decoding="async"
+                      loading="lazy"
+                      {...sanityImg(item.cover, 4 / 5)}
+                      alt={item.cover.alt ?? ""}
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  )}
                 </div>
                 <h3 className="mt-5 max-w-[18ch] text-xl font-bold leading-tight">{item.title}</h3>
                 {item.author && <p className="mt-2 text-base">{item.author}</p>}

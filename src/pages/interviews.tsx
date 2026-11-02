@@ -1,10 +1,11 @@
-import { LINKS, external } from "@/lib/links";
+import { LINKS } from "@/lib/links";
 import { OutlineButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, type Interview } from "@/lib/sanity";
+import { QUERIES, useSanityQuery, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
 import { OurWork } from "@/components/our-work";
 
 export default function Interviews() {
@@ -44,36 +45,36 @@ export default function Interviews() {
 
       <OurWork />
 
+      {/* A Substack-style feed: the first interview in the Studio's drag order is featured
+          full width, the rest follow in a grid of 1, 2, then 3 columns. */}
       <section className="mx-auto max-w-[1400px] px-8 py-20">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-3">
+        <h2 className="sr-only">All interviews</h2>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
           {error ? (
             <EmptyNote>Interviews couldn't load. Please refresh the page.</EmptyNote>
           ) : !interviews ? (
-            <CardSkeletons count={6} />
+            <CardSkeletons count={6} frame={COVER_FRAME} />
           ) : interviews.length === 0 ? (
             <EmptyNote>New interviews are coming soon.</EmptyNote>
           ) : (
-            interviews.map((item, i) => (
-              <article key={item._id} {...reveal(i % 3)}>
-                <div className="img-frame">
-                  <img
-                    decoding="async"
-                    loading="lazy"
-                    {...sanityImg(item.cover, 4 / 5)}
-                    alt={item.cover.alt ?? ""}
-                    className="aspect-[4/5] w-full object-cover"
+            interviews.map((item, i) =>
+              i === 0 ? (
+                <div key={item._id} {...reveal()} className="col-span-full border-b pb-14">
+                  <InterviewCard
+                    interview={item}
+                    featured
+                    sizes="(min-width: 1024px) 800px, 100vw"
                   />
                 </div>
-                <h3 className="mt-6 max-w-[18ch] text-2xl font-bold leading-tight">{item.title}</h3>
-                <a
-                  href={item.url ?? LINKS.substack}
-                  {...external}
-                  className="link-underline mt-3 inline-block text-lg tracking-wide"
-                >
-                  READ ON SUBSTACK
-                </a>
-              </article>
-            ))
+              ) : (
+                <div key={item._id} {...reveal((i - 1) % 3)}>
+                  <InterviewCard
+                    interview={item}
+                    sizes="(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw"
+                  />
+                </div>
+              ),
+            )
           )}
         </div>
       </section>
