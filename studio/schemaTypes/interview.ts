@@ -2,6 +2,9 @@ import { defineField, defineType } from "sanity";
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { DocumentsIcon } from "@sanity/icons/Documents";
 
+// Substack / Open Graph preview shape (1200×630).
+const COVER_RATIO = 1200 / 630;
+
 export const interview = defineType({
   name: "interview",
   title: "Interview",
@@ -26,15 +29,31 @@ export const interview = defineType({
       name: "cover",
       title: "Cover image",
       type: "image",
-      description: "Cropped to a tall 4:5 frame. Click the crop icon to choose the focus point.",
-      options: { hotspot: true },
-      validation: (rule) => rule.required(),
+      description:
+        "Upload the Substack cover as is (1200×630, or any 1.91:1 image). It's shown uncropped, so the name and title on it stay readable.",
+      // No hotspot/crop tool: the covers have the interviewee's name baked in, and any crop
+      // would cut it off. The site also ignores crops saved before this was turned off.
+      validation: (rule) => [
+        rule.required(),
+        rule
+          .custom((value: { asset?: { _ref?: string } } | undefined) => {
+            // Asset ids carry the size, e.g. "image-<hash>-1042x546-png".
+            const match = /-(\d+)x(\d+)-/.exec(value?.asset?._ref ?? "");
+            if (!match) return true;
+            const ratio = Number(match[1]) / Number(match[2]);
+            return Math.abs(ratio / COVER_RATIO - 1) <= 0.05
+              ? true
+              : `This image is ${match[1]}×${match[2]}. Substack covers are 1200×630 (1.91:1); other shapes get trimmed at the edges on the site.`;
+          })
+          .warning(),
+      ],
       fields: [
         defineField({
           name: "alt",
           title: "Image description",
           type: "string",
-          description: 'Describe the photo for screen readers, e.g. "Woman smiling in a studio".',
+          description:
+            'Type the text on the cover, e.g. "An interview with Tess Koo, Celestial Skin + Beauty Founder". Screen readers can\'t read words inside the image.',
           validation: (rule) => rule.required(),
         }),
       ],
