@@ -26,6 +26,7 @@ export type Interview = {
   author?: string;
   url?: string;
   publishedAt?: string;
+  hidden?: boolean;
   cover: (SanityImageObject & { alt?: string }) | null;
 };
 
@@ -48,10 +49,11 @@ export type PagePhotos = Partial<Record<PagePhotoSlot, PagePhoto>>;
 
 // Covers come without their crop and hotspot: they have the interviewee's name baked in,
 // so they're always shown whole, even if an editor saved a crop before the tool was removed.
-const interviewFields = `_id, title, author, url, publishedAt, "cover": cover{ asset, alt }`;
+const interviewFields = `_id, title, author, url, publishedAt, hidden, "cover": cover{ asset, alt }`;
 
 export const QUERIES = {
-  interviews: `*[_type == "interview" && hidden != true] | order(orderRank) { ${interviewFields} }`,
+  // Hidden interviews are included so they can also hide their Substack post (src/lib/interviews.ts).
+  interviews: `*[_type == "interview"] | order(publishedAt desc, orderRank) { ${interviewFields} }`,
   latestInterviews: `*[_type == "interview" && hidden != true] | order(publishedAt desc, orderRank)[0...3] { ${interviewFields} }`,
   eboard: `*[_type == "eboardMember" && active != false] | order(orderRank) { _id, name, position, email, bio, photo }`,
   pagePhotos: `*[_id == "pagePhotos"][0] { homeHero, aboutHero, eventsHero, interviewsHero, eboardGroup, getInvolved }`,

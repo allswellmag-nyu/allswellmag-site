@@ -3,13 +3,13 @@ import { OutlineButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, useSanityQuery, type Interview } from "@/lib/sanity";
+import { useInterviews } from "@/lib/interviews";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
 import { OurWork } from "@/components/our-work";
 
 export default function Interviews() {
-  const { data: interviews, error } = useSanityQuery<Interview[]>(QUERIES.interviews);
+  const { data: interviews, error } = useInterviews();
 
   return (
     <div>
@@ -45,8 +45,8 @@ export default function Interviews() {
 
       <OurWork />
 
-      {/* A Substack-style feed: the first interview in the Studio's drag order is featured
-          full width, the rest follow in a grid of 1, 2, then 3 columns. */}
+      {/* A Substack-style feed: the newest interview is featured full width, the rest follow
+          in a grid of 1, 2, then 3 columns. */}
       <section className="mx-auto max-w-[1400px] px-8 py-20">
         <h2 className="sr-only">All interviews</h2>
         <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
@@ -59,7 +59,7 @@ export default function Interviews() {
           ) : (
             interviews.map((item, i) =>
               i === 0 ? (
-                <div key={item._id} {...reveal()} className="col-span-full border-b pb-14">
+                <div key={item.key} {...reveal()} className="col-span-full border-b pb-14">
                   <InterviewCard
                     interview={item}
                     featured
@@ -67,7 +67,7 @@ export default function Interviews() {
                   />
                 </div>
               ) : (
-                <div key={item._id} {...reveal((i - 1) % 3)}>
+                <div key={item.key} {...reveal((i - 1) % 3)}>
                   <InterviewCard
                     interview={item}
                     sizes="(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw"

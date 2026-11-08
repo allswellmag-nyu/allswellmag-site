@@ -8,6 +8,7 @@ import { reveal } from "@/lib/reveal";
 import { QUERIES, useSanityQuery, useSiteCopy, type Interview } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
+import { fromSanity } from "@/lib/interviews";
 import { OurWork } from "@/components/our-work";
 
 export default function Home() {
@@ -96,7 +97,10 @@ export default function Home() {
           ) : (
             interviews.map((item, i) => (
               <div key={item._id} {...reveal(i)}>
-                <InterviewCard interview={item} sizes="(min-width: 768px) 33vw, 100vw" />
+                <InterviewCard
+                  interview={fromSanity(item)}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                />
               </div>
             ))
           )}
