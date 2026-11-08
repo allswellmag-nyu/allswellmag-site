@@ -5,14 +5,15 @@ import { PillButton, EventRow } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, useSanityQuery, useSiteCopy, type Interview } from "@/lib/sanity";
+import { useSiteCopy } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
-import { fromSanity } from "@/lib/interviews";
+import { useInterviews } from "@/lib/interviews";
 import { OurWork } from "@/components/our-work";
 
 export default function Home() {
-  const { data: interviews, error } = useSanityQuery<Interview[]>(QUERIES.latestInterviews);
+  const { data: interviews, error } = useInterviews();
+  const latest = interviews?.slice(0, 3);
   const copy = useSiteCopy();
 
   return (
@@ -90,17 +91,14 @@ export default function Home() {
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
           {error ? (
             <EmptyNote>Interviews couldn't load. Please refresh the page.</EmptyNote>
-          ) : !interviews ? (
+          ) : !latest ? (
             <CardSkeletons frame={COVER_FRAME} />
-          ) : interviews.length === 0 ? (
+          ) : latest.length === 0 ? (
             <EmptyNote>New interviews are coming soon.</EmptyNote>
           ) : (
-            interviews.map((item, i) => (
-              <div key={item._id} {...reveal(i)}>
-                <InterviewCard
-                  interview={fromSanity(item)}
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                />
+            latest.map((item, i) => (
+              <div key={item.key} {...reveal(i)}>
+                <InterviewCard interview={item} sizes="(min-width: 768px) 33vw, 100vw" />
               </div>
             ))
           )}

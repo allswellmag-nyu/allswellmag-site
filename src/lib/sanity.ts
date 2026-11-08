@@ -54,7 +54,6 @@ const interviewFields = `_id, title, author, url, publishedAt, hidden, "cover": 
 export const QUERIES = {
   // Hidden interviews are included so they can also hide their Substack post (src/lib/interviews.ts).
   interviews: `*[_type == "interview"] | order(publishedAt desc, orderRank) { ${interviewFields} }`,
-  latestInterviews: `*[_type == "interview" && hidden != true] | order(publishedAt desc, orderRank)[0...3] { ${interviewFields} }`,
   eboard: `*[_type == "eboardMember" && active != false] | order(orderRank) { _id, name, position, email, bio, photo }`,
   pagePhotos: `*[_id == "pagePhotos"][0] { homeHero, aboutHero, eventsHero, interviewsHero, eboardGroup, getInvolved }`,
   siteCopy: `*[_id == "siteCopy"][0]`,
