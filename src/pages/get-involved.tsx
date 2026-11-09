@@ -1,10 +1,14 @@
-import { LINKS } from "@/lib/links";
+import { LINKS, mailto } from "@/lib/links";
 import { OutlineButton, PillButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
+import { useSiteCopy } from "@/lib/sanity";
+import { splitParagraphs } from "@/lib/utils";
 
 export default function GetInvolved() {
+  const copy = useSiteCopy();
+
   return (
     <div>
       <PageMeta
@@ -19,14 +23,16 @@ export default function GetInvolved() {
             {...reveal(0)}
             className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[14ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
           >
-            Get involved with All&apos;s Well
+            {copy.getInvolvedHeading}
           </h1>
           <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
-            Connecting students with industry professionals
+            {copy.getInvolvedSubheading}
           </p>
           <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
-            <PillButton href={LINKS.interestForm}>COFFEE CHAT FORM</PillButton>
-            <PillButton href={LINKS.substack}>SUBSTACK</PillButton>
+            <PillButton href={copy.getInvolvedCoffeeChatUrl}>
+              {copy.getInvolvedCoffeeChatButton}
+            </PillButton>
+            <PillButton href={LINKS.substack}>{copy.getInvolvedSubstackButton}</PillButton>
           </div>
         </div>
         <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2">
@@ -41,23 +47,38 @@ export default function GetInvolved() {
 
       <section className="bg-section">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-8 py-20 text-center md:grid-cols-2">
-          {["WRITE WITH US", "COME TO OUR EVENTS"].map((title, i) => (
-            <div key={title} {...reveal(i)} className="flex flex-col items-center">
+          {[
+            { title: copy.getInvolvedWriteTitle, body: copy.getInvolvedWriteBody },
+            { title: copy.getInvolvedEventsTitle, body: copy.getInvolvedEventsBody },
+          ].map(({ title, body }, i) => (
+            <div key={i} {...reveal(i)} className="flex flex-col items-center">
               <h2 className="text-4xl font-bold tracking-tight">{title}</h2>
-              <p className="mt-6 max-w-md text-base leading-snug">
-                Insert short mission statement. Connecting students with industry professionals.
-                Insert short mission statement. Connecting students with industry professionals.
-              </p>
+              {splitParagraphs(body).map((para, j) => (
+                <p key={j} className="mt-6 max-w-md text-base leading-snug">
+                  {para}
+                </p>
+              ))}
             </div>
           ))}
         </div>
       </section>
 
       <section {...reveal()} className="mx-auto max-w-[1400px] px-8 py-24 text-center">
-        <h2 className="heading-lg uppercase">Ready to join?</h2>
-        <div className="mt-8 flex justify-center">
-          <OutlineButton href={LINKS.interestForm}>COFFEE CHAT FORM</OutlineButton>
+        <h2 className="heading-lg uppercase">{copy.getInvolvedJoinHeading}</h2>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>
+            {copy.getInvolvedJoinCoffeeChatButton}
+          </OutlineButton>
+          <OutlineButton href={copy.getInvolvedInterestFormUrl}>
+            {copy.getInvolvedInterestButton}
+          </OutlineButton>
         </div>
+        <p className="mt-8 text-base">
+          {copy.getInvolvedEmailPrompt}{" "}
+          <a href={mailto(copy.contactEmail)} className="link-underline">
+            {copy.contactEmail.trim()}
+          </a>
+        </p>
       </section>
     </div>
   );

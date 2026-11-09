@@ -1,4 +1,4 @@
-// The site's text, shown until the "Site Text" document loads from Sanity (or if it can't be
+// The site's text and contact links, shown until the "Site Text" document loads from Sanity (or if it can't be
 // reached), and for any field an editor leaves empty. Field names must match
 // studio/schemaTypes/siteCopy.ts. Keep this file free of imports: the seed script reads it too.
 export const DEFAULT_COPY = {
@@ -61,6 +61,26 @@ export const DEFAULT_COPY = {
       body: "Honest, informed perspectives on what actually works.",
     },
   ] as { _key: string; title: string; body: string }[],
+
+  getInvolvedHeading: "Get involved with All's Well",
+  getInvolvedSubheading: "Connecting students with industry professionals",
+  getInvolvedCoffeeChatButton: "COFFEE CHAT FORM",
+  getInvolvedSubstackButton: "SUBSTACK",
+  getInvolvedWriteTitle: "WRITE WITH US",
+  getInvolvedWriteBody:
+    "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
+  getInvolvedEventsTitle: "COME TO OUR EVENTS",
+  getInvolvedEventsBody:
+    "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
+  getInvolvedJoinHeading: "Ready to join?",
+  getInvolvedJoinCoffeeChatButton: "COFFEE CHAT FORM",
+  getInvolvedInterestButton: "INTEREST FORM",
+  getInvolvedEmailPrompt: "Questions? Email us at",
+  getInvolvedCoffeeChatUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSfun1sOKZ_4rfhKR78RkqzwqCRPFLdHxfdCwqehJ-ahGoQsQQ/viewform",
+  getInvolvedInterestFormUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSd-moi2vRlD51W9IElUo22wNV1Ghs4N6CHNHUOPYsIIGn4SbA/viewform?usp=header",
+  contactEmail: "allswellmag@gmail.com",
 };
 
 export type SiteCopy = typeof DEFAULT_COPY;

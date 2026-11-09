@@ -1,13 +1,13 @@
-import { LINKS } from "@/lib/links";
 import { OutlineButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, type EBoardMember } from "@/lib/sanity";
+import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type EBoardMember } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 
 export default function EBoard() {
   const { data: members, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
+  const copy = useSiteCopy();
 
   return (
     <div>
@@ -78,7 +78,7 @@ export default function EBoard() {
             involved
           </h2>
           <div className="mt-8">
-            <OutlineButton href={LINKS.interestForm}>COFFEE CHAT FORM</OutlineButton>
+            <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>COFFEE CHAT FORM</OutlineButton>
           </div>
         </div>
       </section>

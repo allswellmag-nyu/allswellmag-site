@@ -1,4 +1,5 @@
-import { LINKS, external } from "@/lib/links";
+import { LINKS, external, mailto } from "@/lib/links";
+import { useSiteCopy } from "@/lib/sanity";
 import { Link, NavLink } from "react-router";
 import { Instagram, Mail } from "lucide-react";
 
@@ -11,6 +12,8 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
+  const copy = useSiteCopy();
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background shadow-[var(--shadow-soft)]">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-8 py-5">
@@ -37,7 +40,7 @@ export function SiteHeader() {
             <a href={LINKS.instagram} {...external} aria-label="Instagram" className="icon-hover">
               <Instagram className="size-5" strokeWidth={1.5} />
             </a>
-            <a href={LINKS.email} aria-label="Email" className="icon-hover">
+            <a href={mailto(copy.contactEmail)} aria-label="Email" className="icon-hover">
               <Mail className="size-5" strokeWidth={1.5} />
             </a>
           </div>
