@@ -1,7 +1,8 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 
-// A single document holding the text on the Home and About pages and the "Our Work" section.
+// A single document holding the text on the Home, About and Get Involved pages, the "Our Work"
+// section, and the contact email and form links.
 // An empty field shows the text bundled with the site, so field names must match DEFAULT_COPY
 // in src/lib/default-copy.ts.
 function line(name: string, title: string, description: string, group: string) {
@@ -43,6 +44,7 @@ export const siteCopy = defineType({
     { name: "home", title: "Home", default: true },
     { name: "about", title: "About" },
     { name: "work", title: "Our Work" },
+    { name: "getInvolved", title: "Get Involved" },
   ],
   fields: [
     line(
@@ -129,6 +131,93 @@ export const siteCopy = defineType({
           preview: { select: { title: "title", subtitle: "body" } },
         }),
       ],
+    }),
+
+    line(
+      "getInvolvedHeading",
+      "Headline",
+      "The big title at the top of the page. Shown in capitals automatically.",
+      "getInvolved",
+    ),
+    line("getInvolvedSubheading", "Subheading", "The line under the headline.", "getInvolved"),
+    line(
+      "getInvolvedCoffeeChatButton",
+      "Top button: coffee chat",
+      "Label of the first button under the subheading.",
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedSubstackButton",
+      "Top button: Substack",
+      "Label of the second button under the subheading.",
+      "getInvolved",
+    ),
+    line("getInvolvedWriteTitle", "Write with us: title", "Left block in the gray band.", "getInvolved"),
+    paragraph(
+      "getInvolvedWriteBody",
+      "Write with us: text",
+      "Leave a blank line between paragraphs.",
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedEventsTitle",
+      "Events: title",
+      "Right block in the gray band.",
+      "getInvolved",
+    ),
+    paragraph(
+      "getInvolvedEventsBody",
+      "Events: text",
+      "Leave a blank line between paragraphs.",
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedJoinHeading",
+      "Closing title",
+      'The title near the bottom, e.g. "Ready to join?". Shown in capitals automatically.',
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedJoinCoffeeChatButton",
+      "Closing button: coffee chat",
+      "Label of the coffee chat button under the closing title.",
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedInterestButton",
+      "Closing button: interest form",
+      "Label of the interest form button under the closing title.",
+      "getInvolved",
+    ),
+    line(
+      "getInvolvedEmailPrompt",
+      "Email line",
+      "Text shown before the contact email at the bottom of the page.",
+      "getInvolved",
+    ),
+    defineField({
+      name: "getInvolvedCoffeeChatUrl",
+      title: "Coffee chat form link",
+      type: "string",
+      description: "Full link to the Google Form. Also used by the button on the E-Board page.",
+      group: "getInvolved",
+      validation: (rule) => rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
+    }),
+    defineField({
+      name: "getInvolvedInterestFormUrl",
+      title: "Interest form link",
+      type: "string",
+      description: "Full link to the Google Form.",
+      group: "getInvolved",
+      validation: (rule) => rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
+    }),
+    defineField({
+      name: "contactEmail",
+      title: "Contact email",
+      type: "string",
+      description: "Shown on this page and behind the mail icon in the header and footer.",
+      group: "getInvolved",
+      validation: (rule) => rule.regex(/^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$/, { name: "email address" }),
     }),
   ],
   preview: { prepare: () => ({ title: "Site Text" }) },
