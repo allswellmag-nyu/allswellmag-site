@@ -184,12 +184,6 @@ export const siteCopy = defineType({
       "getInvolved",
     ),
     line(
-      "getInvolvedInterestButton",
-      "Closing button: interest form",
-      "Label of the interest form button under the closing title.",
-      "getInvolved",
-    ),
-    line(
       "getInvolvedEmailPrompt",
       "Email line",
       "Text shown before the contact email at the bottom of the page.",
@@ -207,7 +201,7 @@ export const siteCopy = defineType({
       name: "getInvolvedInterestFormUrl",
       title: "Interest form link",
       type: "string",
-      description: "Full link to the Google Form.",
+      description: "Full link to the Google Form. Not shown on the site yet.",
       group: "getInvolved",
       validation: (rule) => rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
     }),

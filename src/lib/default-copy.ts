@@ -74,7 +74,6 @@ export const DEFAULT_COPY = {
     "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
   getInvolvedJoinHeading: "Ready to join?",
   getInvolvedJoinCoffeeChatButton: "COFFEE CHAT FORM",
-  getInvolvedInterestButton: "INTEREST FORM",
   getInvolvedEmailPrompt: "Questions? Email us at",
   getInvolvedCoffeeChatUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfun1sOKZ_4rfhKR78RkqzwqCRPFLdHxfdCwqehJ-ahGoQsQQ/viewform",

@@ -65,12 +65,9 @@ export default function GetInvolved() {
 
       <section {...reveal()} className="mx-auto max-w-[1400px] px-8 py-24 text-center">
         <h2 className="heading-lg uppercase">{copy.getInvolvedJoinHeading}</h2>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="mt-8 flex justify-center">
           <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>
             {copy.getInvolvedJoinCoffeeChatButton}
-          </OutlineButton>
-          <OutlineButton href={copy.getInvolvedInterestFormUrl}>
-            {copy.getInvolvedInterestButton}
           </OutlineButton>
         </div>
         <p className="mt-8 text-base">
