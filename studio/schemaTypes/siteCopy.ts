@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
+import { DEFAULT_COPY } from "../../src/lib/default-copy";
 
 // A single document holding the text on the Home, About and Get Involved pages, the "Our Work"
 // section, and the contact email and form links.
@@ -33,6 +34,23 @@ function names(name: string, title: string, description: string, group: string) 
     description: `${description} Shown in this order, separated by dots.`,
     group,
   });
+}
+
+// Get Involved fields start empty, so show the bundled text (src/lib/default-copy.ts) as a
+// placeholder. Text boxes get enough rows to show all of it.
+function showDefault<T extends { name: string; type: string; description?: string; rows?: number }>(
+  field: T,
+): T {
+  const value = (DEFAULT_COPY as Record<string, unknown>)[field.name];
+  if (typeof value !== "string")
+    throw new Error(`No default text for Site Text field "${field.name}"`);
+  const rows = Math.max(field.rows ?? 0, value.split("\n").length + Math.ceil(value.length / 60));
+  return {
+    ...field,
+    ...(field.type === "text" ? { rows } : {}),
+    placeholder: value,
+    description: `${field.description} Leave empty to keep the text shown here.`,
+  };
 }
 
 export const siteCopy = defineType({
@@ -133,86 +151,122 @@ export const siteCopy = defineType({
       ],
     }),
 
-    line(
-      "getInvolvedHeading",
-      "Headline",
-      "The big title at the top of the page. Shown in capitals automatically.",
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedHeading",
+        "Headline",
+        "The big title at the top of the page. Shown in capitals automatically.",
+        "getInvolved",
+      ),
     ),
-    line("getInvolvedSubheading", "Subheading", "The line under the headline.", "getInvolved"),
-    line(
-      "getInvolvedCoffeeChatButton",
-      "Top button: coffee chat",
-      "Label of the first button under the subheading.",
-      "getInvolved",
+    showDefault(
+      line("getInvolvedSubheading", "Subheading", "The line under the headline.", "getInvolved"),
     ),
-    line(
-      "getInvolvedSubstackButton",
-      "Top button: Substack",
-      "Label of the second button under the subheading.",
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedCoffeeChatButton",
+        "Top button: coffee chat",
+        "Label of the first button under the subheading.",
+        "getInvolved",
+      ),
     ),
-    line("getInvolvedWriteTitle", "Write with us: title", "Left block in the gray band.", "getInvolved"),
-    paragraph(
-      "getInvolvedWriteBody",
-      "Write with us: text",
-      "Leave a blank line between paragraphs.",
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedSubstackButton",
+        "Top button: Substack",
+        "Label of the second button under the subheading.",
+        "getInvolved",
+      ),
     ),
-    line(
-      "getInvolvedEventsTitle",
-      "Events: title",
-      "Right block in the gray band.",
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedWriteTitle",
+        "Write with us: title",
+        "Left block in the gray band.",
+        "getInvolved",
+      ),
     ),
-    paragraph(
-      "getInvolvedEventsBody",
-      "Events: text",
-      "Leave a blank line between paragraphs.",
-      "getInvolved",
+    showDefault(
+      paragraph(
+        "getInvolvedWriteBody",
+        "Write with us: text",
+        "Leave a blank line between paragraphs.",
+        "getInvolved",
+      ),
     ),
-    line(
-      "getInvolvedJoinHeading",
-      "Closing title",
-      'The title near the bottom, e.g. "Ready to join?". Shown in capitals automatically.',
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedEventsTitle",
+        "Events: title",
+        "Right block in the gray band.",
+        "getInvolved",
+      ),
     ),
-    line(
-      "getInvolvedJoinCoffeeChatButton",
-      "Closing button: coffee chat",
-      "Label of the coffee chat button under the closing title.",
-      "getInvolved",
+    showDefault(
+      paragraph(
+        "getInvolvedEventsBody",
+        "Events: text",
+        "Leave a blank line between paragraphs.",
+        "getInvolved",
+      ),
     ),
-    line(
-      "getInvolvedEmailPrompt",
-      "Email line",
-      "Text shown before the contact email at the bottom of the page.",
-      "getInvolved",
+    showDefault(
+      line(
+        "getInvolvedJoinHeading",
+        "Closing title",
+        'The title near the bottom, e.g. "Ready to join?". Shown in capitals automatically.',
+        "getInvolved",
+      ),
     ),
-    defineField({
-      name: "getInvolvedCoffeeChatUrl",
-      title: "Coffee chat form link",
-      type: "string",
-      description: "Full link to the Google Form. Also used by the button on the E-Board page.",
-      group: "getInvolved",
-      validation: (rule) => rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
-    }),
-    defineField({
-      name: "getInvolvedInterestFormUrl",
-      title: "Interest form link",
-      type: "string",
-      description: "Full link to the Google Form. Not shown on the site yet.",
-      group: "getInvolved",
-      validation: (rule) => rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
-    }),
-    defineField({
-      name: "contactEmail",
-      title: "Contact email",
-      type: "string",
-      description: "Shown on this page and behind the mail icon in the header and footer.",
-      group: "getInvolved",
-      validation: (rule) => rule.regex(/^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$/, { name: "email address" }),
-    }),
+    showDefault(
+      line(
+        "getInvolvedJoinCoffeeChatButton",
+        "Closing button: coffee chat",
+        "Label of the coffee chat button under the closing title.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      line(
+        "getInvolvedEmailPrompt",
+        "Email line",
+        "Text shown before the contact email at the bottom of the page.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      defineField({
+        name: "getInvolvedCoffeeChatUrl",
+        title: "Coffee chat form link",
+        type: "string",
+        description: "Full link to the Google Form. Also used by the button on the E-Board page.",
+        group: "getInvolved",
+        validation: (rule) =>
+          rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
+      }),
+    ),
+    showDefault(
+      defineField({
+        name: "getInvolvedInterestFormUrl",
+        title: "Interest form link",
+        type: "string",
+        description: "Full link to the Google Form. Not shown on the site yet.",
+        group: "getInvolved",
+        validation: (rule) =>
+          rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
+      }),
+    ),
+    showDefault(
+      defineField({
+        name: "contactEmail",
+        title: "Contact email",
+        type: "string",
+        description: "Shown on this page and behind the mail icon in the header and footer.",
+        group: "getInvolved",
+        validation: (rule) =>
+          rule.regex(/^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$/, { name: "email address" }),
+      }),
+    ),
   ],
   preview: { prepare: () => ({ title: "Site Text" }) },
 });
