@@ -18,7 +18,7 @@ export const DEFAULT_COPY = {
     "Get every new interview in your inbox: career pathways from industry professionals and honest perspectives on what actually works.",
   // The Behold.so JSON feed ID for @allswellmag (the last part of https://feeds.behold.so/<ID>).
   // Empty shows a "Follow us" link in place of the posts.
-  instagramFeedId: "",
+  instagramFeedId: "3HtlMu6u0u2I21gMfNkI",
 
   aboutHeading: "We saw a gap. We filled it.",
   aboutBody: [
@@ -73,14 +73,17 @@ export const DEFAULT_COPY = {
 
   getInvolvedHeading: "Get involved with All's Well",
   getInvolvedSubheading: "Connecting students with industry professionals",
-  getInvolvedCoffeeChatButton: "COFFEE CHAT FORM",
-  getInvolvedInterestFormButton: "INTEREST FORM",
+  getInvolvedCoffeeChatButton: "COFFEE CHAT WITH US",
+  getInvolvedInterestFormButton: "APPLY",
   getInvolvedWriteTitle: "WRITE WITH US",
   getInvolvedWriteBody:
     "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
   getInvolvedEventsTitle: "COME TO OUR EVENTS",
   getInvolvedEventsBody:
     "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
+  getInvolvedChatTitle: "COFFEE CHAT WITH OUR E\u2011BOARD",
+  getInvolvedChatBody:
+    "Meet a member of our e-board one-on-one to talk about the industry, open roles, and how you can get involved.",
   getInvolvedJoinHeading: "Ready to join?",
   getInvolvedJoinCoffeeChatButton: "COFFEE CHAT FORM",
   getInvolvedEmailPrompt: "Questions? Email us at",
