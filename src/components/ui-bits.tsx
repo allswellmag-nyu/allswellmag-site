@@ -39,7 +39,7 @@ export function PillButton({
   return (
     <ButtonLink
       href={href}
-      className={`inline-block rounded-full border-2 border-brand bg-background px-8 py-3 btn-animated text-xl font-bold tracking-tight text-foreground ${className}`}
+      className={`inline-block whitespace-nowrap rounded-full border-2 border-brand bg-background px-6 py-2.5 btn-animated text-base font-bold tracking-tight text-foreground sm:px-8 sm:py-3 sm:text-xl ${className}`}
     >
       {children}
     </ButtonLink>
@@ -50,7 +50,7 @@ export function OutlineButton({ href, children }: { href: string; children: Reac
   return (
     <ButtonLink
       href={href}
-      className="inline-block shrink-0 rounded-full border-2 border-foreground bg-background px-10 py-4 btn-animated text-2xl font-bold tracking-tight text-foreground [--btn-fill:var(--foreground)] hover:text-background"
+      className="inline-block shrink-0 whitespace-nowrap rounded-full border-2 border-foreground bg-background px-8 py-3 btn-animated text-lg font-bold tracking-tight text-foreground [--btn-fill:var(--foreground)] hover:text-background sm:px-10 sm:py-4 sm:text-2xl"
     >
       {children}
     </ButtonLink>
