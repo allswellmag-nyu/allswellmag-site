@@ -56,20 +56,3 @@ export function OutlineButton({ href, children }: { href: string; children: Reac
     </ButtonLink>
   );
 }
-
-export function EventRow({ month, day }: { month: string; day: string }) {
-  return (
-    <div className="group flex cursor-default items-start gap-5">
-      <div className="shrink-0">
-        <div className="text-sm font-bold tracking-wide">{month}</div>
-        <div className="text-7xl font-light leading-[0.85] tracking-tighter transition-colors duration-500 group-hover:text-brand">
-          {day}
-        </div>
-      </div>
-      <div className="pt-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-        <h3 className="max-w-[16rem] text-lg font-bold leading-tight">Event Name: And Subtitle</h3>
-        <p className="mt-1 text-base">Time &amp; Location</p>
-      </div>
-    </div>
-  );
-}

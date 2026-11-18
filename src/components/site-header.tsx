@@ -1,6 +1,6 @@
 import { LINKS, external, mailto } from "@/lib/links";
 import { useSiteCopy } from "@/lib/sanity";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Instagram, Mail } from "lucide-react";
 
 const nav = [
@@ -13,13 +13,16 @@ const nav = [
 
 export function SiteHeader() {
   const copy = useSiteCopy();
+  // On the home page the wordmark sits above the headline from lg (src/pages/home.tsx), so the
+  // header's copy steps aside there. It keeps its space so the menu stays on the right.
+  const onHome = useLocation().pathname === "/";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background shadow-[var(--shadow-soft)]">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-8 py-5">
         <Link
           to="/"
-          className="font-display text-4xl italic leading-none tracking-[-0.05em] text-brand transition-opacity duration-300 hover:opacity-75"
+          className={`font-display text-4xl italic leading-none tracking-[-0.05em] text-brand transition-opacity duration-300 hover:opacity-75${onHome ? " lg:invisible" : ""}`}
         >
           All&apos;s Well
         </Link>
