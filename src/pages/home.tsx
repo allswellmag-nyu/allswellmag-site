@@ -11,6 +11,7 @@ import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
 import { useInterviews } from "@/lib/interviews";
 import { BrandLogoWall } from "@/components/brand-logos";
 import { InstagramFeed } from "@/components/instagram-feed";
+import { NewsletterBand } from "@/components/newsletter-band";
 
 function ArrowLink({ to, children }: { to: string; children: string }) {
   return (
@@ -44,24 +45,30 @@ export default function Home() {
       {/* Hero: wordmark and text beside the photo from lg. On phones the text wrapper dissolves
           so the heading sits on a screen-filling photo (the header carries the wordmark there). */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="contents lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pl-[6%] lg:pr-12">
-          <p
-            {...reveal(0)}
-            className="mb-6 hidden font-display text-7xl italic leading-none tracking-[-0.05em] text-brand lg:block xl:text-8xl"
-          >
-            All&apos;s Well
-          </p>
-          <h1
-            {...reveal(1)}
-            className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
-          >
-            {copy.homeHeading}
-          </h1>
-          <p {...reveal(2)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
+        <div className="contents lg:flex lg:flex-col lg:items-center lg:justify-center lg:py-16 lg:px-12 lg:text-center">
+          {/* From lg the whole text column is centered, with the wordmark over the headline. On
+              phones the wrapper dissolves so the headline stays in the photo grid. */}
+          <div className="contents lg:block">
+            <p
+              {...reveal(0)}
+              className="mb-6 hidden text-center font-display text-7xl italic leading-none tracking-[-0.05em] text-brand lg:block xl:text-8xl"
+            >
+              All&apos;s Well
+            </p>
+            <h1
+              {...reveal(1)}
+              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase lg:mx-auto text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
+            >
+              {copy.homeHeading}
+            </h1>
+          </div>
+          <p {...reveal(2)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-auto lg:mt-5">
             {copy.homeSubheading}
           </p>
-          <div {...reveal(3)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
-            <PillButton href="/get-involved">JOIN US</PillButton>
+          <div
+            {...reveal(3)}
+            className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8 lg:justify-center"
+          >
             <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
           </div>
         </div>
@@ -118,21 +125,7 @@ export default function Home() {
       <div className="border-t border-border" />
       <InstagramFeed />
 
-      {/* Newsletter */}
-      <section className="bg-section">
-        <div
-          {...reveal()}
-          className="mx-auto flex max-w-[1400px] flex-col items-start gap-8 px-8 py-20 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div>
-            <h2 className="heading-lg uppercase">Stay in the loop</h2>
-            <p className="mt-5 max-w-xl text-base leading-snug">{copy.homeSubstack}</p>
-          </div>
-          <PillButton href={LINKS.newsletter} className="shrink-0">
-            SUBSCRIBE TO OUR NEWSLETTER
-          </PillButton>
-        </div>
-      </section>
+      <NewsletterBand />
     </div>
   );
 }

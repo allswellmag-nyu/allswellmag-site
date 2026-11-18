@@ -9,7 +9,7 @@ export default function Events() {
     <div>
       <PageMeta
         title="Events — All's Well"
-        description="All's Well events are coming soon. Follow @allswellmag or subscribe to our newsletter to hear first."
+        description="All's Well events are coming soon. Subscribe to our newsletter to hear first."
         ogDescription="What is happening at All's Well."
       />
       <section className="relative overflow-hidden">
@@ -30,19 +30,14 @@ export default function Events() {
         </h1>
       </section>
 
-      {/* No events are scheduled yet. When there are, list them here. */}
+      {/* No events are scheduled yet, so the page points readers to the newsletter. */}
       <section className="bg-section">
         <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            Events
-          </p>
-          <h2 className="heading-lg mt-4 uppercase">Coming soon</h2>
+          <h2 className="heading-lg uppercase">Events coming soon</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
-            We&apos;re planning our next events now. Follow us on Instagram or subscribe to our
-            newsletter to be the first to hear when they&apos;re announced.
+            Subscribe to our newsletter to be the first to hear when they&apos;re announced.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <PillButton href={LINKS.instagram}>FOLLOW @ALLSWELLMAG</PillButton>
+          <div className="mt-10">
             <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
           </div>
         </div>

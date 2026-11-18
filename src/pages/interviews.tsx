@@ -1,5 +1,6 @@
 import { LINKS } from "@/lib/links";
 import { OutlineButton } from "@/components/ui-bits";
+import { NewsletterBand } from "@/components/newsletter-band";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
@@ -78,6 +79,8 @@ export default function Interviews() {
           )}
         </div>
       </section>
+
+      <NewsletterBand />
     </div>
   );
 }

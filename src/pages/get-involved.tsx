@@ -1,7 +1,9 @@
-import { mailto } from "@/lib/links";
+import { ArrowRight } from "lucide-react";
+import { LINKS, external, mailto } from "@/lib/links";
 import { PillButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
+import { NewsletterBand } from "@/components/newsletter-band";
 import { reveal } from "@/lib/reveal";
 import { useSiteCopy } from "@/lib/sanity";
 import { splitParagraphs } from "@/lib/utils";
@@ -9,11 +11,33 @@ import { splitParagraphs } from "@/lib/utils";
 export default function GetInvolved() {
   const copy = useSiteCopy();
 
+  // The three ways in, each with its own next step.
+  const ways = [
+    {
+      title: copy.getInvolvedWriteTitle,
+      body: copy.getInvolvedWriteBody,
+      cta: copy.getInvolvedInterestFormButton,
+      href: copy.getInvolvedInterestFormUrl,
+    },
+    {
+      title: copy.getInvolvedEventsTitle,
+      body: copy.getInvolvedEventsBody,
+      cta: "SUBSCRIBE TO OUR NEWSLETTER",
+      href: LINKS.newsletter,
+    },
+    {
+      title: copy.getInvolvedChatTitle,
+      body: copy.getInvolvedChatBody,
+      cta: copy.getInvolvedCoffeeChatButton,
+      href: copy.getInvolvedCoffeeChatUrl,
+    },
+  ];
+
   return (
     <div>
       <PageMeta
         title="Get Involved — All's Well"
-        description="Join the All's Well community: fill out our interest form or book a coffee chat with our e-board."
+        description="Join the All's Well community: apply to write with us, coffee chat with our e-board, and hear about events first."
         ogDescription="Join the All's Well community."
       />
       {/* Laid out like the home hero: heading on a screen-filling photo on phones. */}
@@ -28,10 +52,10 @@ export default function GetInvolved() {
           <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
             {copy.getInvolvedSubheading}
           </p>
-          {/* The interest form sits right under the coffee chat button; same width, stacked. */}
+          {/* Apply sits right under the coffee chat button; each button fits its own label. */}
           <div
             {...reveal(2)}
-            className="mx-8 mb-16 mt-8 flex w-fit flex-col items-stretch gap-4 text-center lg:m-0 lg:mt-8"
+            className="mx-8 mb-16 mt-8 flex flex-col items-start gap-4 lg:m-0 lg:mt-8"
           >
             <PillButton href={copy.getInvolvedCoffeeChatUrl}>
               {copy.getInvolvedCoffeeChatButton}
@@ -51,25 +75,59 @@ export default function GetInvolved() {
         </div>
       </section>
 
-      {/* Ways to get involved, with the contact email under them. */}
-      <section className="bg-section">
-        <div className="mx-auto max-w-[1200px] px-8 py-20 text-center">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-            {[
-              { title: copy.getInvolvedWriteTitle, body: copy.getInvolvedWriteBody },
-              { title: copy.getInvolvedEventsTitle, body: copy.getInvolvedEventsBody },
-            ].map(({ title, body }, i) => (
-              <div key={i} {...reveal(i)} className="flex flex-col items-center">
-                <h2 className="text-4xl font-bold tracking-tight">{title}</h2>
+      {/* Ways to get involved */}
+      <section className="mx-auto max-w-[1400px] px-8 py-24">
+        <h2 {...reveal()} className="heading-lg uppercase">
+          Ways to get involved
+        </h2>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {ways.map(({ title, body, cta, href }, i) => (
+            <article
+              key={i}
+              {...reveal(i)}
+              className="flex flex-col rounded-2xl bg-section p-8 shadow-[var(--shadow-soft)] lg:p-10"
+            >
+              <span className="font-display text-5xl italic leading-none text-brand">0{i + 1}</span>
+              <h3 className="mt-6 text-2xl font-bold uppercase leading-tight tracking-tight">
+                {title}
+              </h3>
+              <div className="mt-4 grow space-y-4 text-base leading-snug">
                 {splitParagraphs(body).map((para, j) => (
-                  <p key={j} className="mt-6 max-w-md text-base leading-snug">
-                    {para}
-                  </p>
+                  <p key={j}>{para}</p>
                 ))}
               </div>
-            ))}
+              <a
+                href={href}
+                {...external}
+                className="group mt-8 inline-flex items-center gap-3 text-sm font-bold tracking-wide transition-opacity hover:opacity-70"
+              >
+                {cta}
+                <ArrowRight
+                  className="size-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+                  strokeWidth={1.5}
+                />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Closing call to action */}
+      <section className="border-t border-border">
+        <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
+          <p className="font-display text-5xl italic tracking-[-0.03em] text-brand lg:text-6xl">
+            All&apos;s Well
+          </p>
+          <h2 className="heading-lg mt-4 uppercase">{copy.getInvolvedJoinHeading}</h2>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <PillButton href={copy.getInvolvedCoffeeChatUrl}>
+              {copy.getInvolvedCoffeeChatButton}
+            </PillButton>
+            <PillButton href={copy.getInvolvedInterestFormUrl}>
+              {copy.getInvolvedInterestFormButton}
+            </PillButton>
           </div>
-          <p {...reveal()} className="mt-16 text-base">
+          <p className="mt-10 text-base">
             {copy.getInvolvedEmailPrompt}{" "}
             <a href={mailto(copy.contactEmail)} className="link-underline font-bold">
               {copy.contactEmail.trim()}
@@ -77,6 +135,8 @@ export default function GetInvolved() {
           </p>
         </div>
       </section>
+
+      <NewsletterBand />
     </div>
   );
 }

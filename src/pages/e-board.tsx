@@ -1,4 +1,5 @@
 import { OutlineButton } from "@/components/ui-bits";
+import { NewsletterBand } from "@/components/newsletter-band";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
@@ -78,10 +79,14 @@ export default function EBoard() {
             involved
           </h2>
           <div className="mt-8">
-            <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>COFFEE CHAT FORM</OutlineButton>
+            <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>
+              {copy.getInvolvedCoffeeChatButton}
+            </OutlineButton>
           </div>
         </div>
       </section>
+
+      <NewsletterBand />
     </div>
   );
 }
