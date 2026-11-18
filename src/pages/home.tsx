@@ -34,6 +34,10 @@ export default function Home() {
   const { data: interviews, error } = useInterviews();
   const latest = interviews?.slice(0, 3);
   const copy = useSiteCopy();
+  // Split the lead after its last question so the answer ("Almost none.") can stand out.
+  const split = copy.homeIntroLead.match(/^(.*\?)\s+([^?]+)$/s);
+  const lead = split ? split[1] : copy.homeIntroLead;
+  const punch = split?.[2];
 
   return (
     <div>
@@ -82,20 +86,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Who we are */}
-      <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-20 text-center">
-        <p className="text-2xl leading-snug lg:text-3xl">{copy.homeIntroLead}</p>
-        <p className="mx-auto mt-8 max-w-2xl text-base leading-snug">{copy.homeIntroBody}</p>
-        <div className="mt-8">
+      {/* Who we are: the closing question of the lead gets the brand accent. */}
+      <section {...reveal()} className="mx-auto max-w-[1100px] px-8 py-24 text-center">
+        <p className="text-balance text-2xl font-semibold sm:text-3xl leading-tight tracking-tight lg:text-[2.75rem]">
+          {lead}
+          {punch && (
+            <>
+              {" "}
+              <span className="whitespace-nowrap font-display font-normal italic text-brand">
+                {punch}
+              </span>
+            </>
+          )}
+        </p>
+        <p className="mx-auto mt-8 max-w-2xl text-balance text-lg leading-relaxed">
+          {copy.homeIntroBody}
+        </p>
+        <div className="mt-10">
           <ArrowLink to="/about">LEARN MORE ABOUT US</ArrowLink>
         </div>
       </section>
 
       {/* Who we've interviewed */}
       <section className="bg-section">
-        <div {...reveal()} className="mx-auto max-w-[1400px] px-8 py-16">
-          <p className="max-w-xl text-lg leading-snug">{copy.workIntro}</p>
-          <BrandLogoWall className="mt-10" />
+        <div {...reveal()} className="mx-auto max-w-[1400px] px-8 py-20">
+          <h2 className="heading-lg text-center uppercase">Who we&apos;ve interviewed</h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-lg leading-snug">
+            Founders and professionals recognized by the industry&apos;s biggest names.
+          </p>
+          <BrandLogoWall className="mt-12" />
         </div>
       </section>
 

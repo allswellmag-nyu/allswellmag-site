@@ -6,7 +6,12 @@ import { PagePhoto } from "@/components/page-photo";
 import { NewsletterBand } from "@/components/newsletter-band";
 import { reveal } from "@/lib/reveal";
 import { useSiteCopy } from "@/lib/sanity";
+import { DEFAULT_COPY } from "@/lib/default-copy";
 import { splitParagraphs } from "@/lib/utils";
+
+// One-line stand-ins left in the Studio ("Details coming soon.") leave the cards looking empty,
+// so short card text falls back to the fuller defaults.
+const fuller = (text: string, fallback: string) => (text.trim().length < 60 ? fallback : text);
 
 export default function GetInvolved() {
   const copy = useSiteCopy();
@@ -15,13 +20,13 @@ export default function GetInvolved() {
   const ways = [
     {
       title: copy.getInvolvedWriteTitle,
-      body: copy.getInvolvedWriteBody,
+      body: fuller(copy.getInvolvedWriteBody, DEFAULT_COPY.getInvolvedWriteBody),
       cta: copy.getInvolvedInterestFormButton,
       href: copy.getInvolvedInterestFormUrl,
     },
     {
       title: copy.getInvolvedEventsTitle,
-      body: copy.getInvolvedEventsBody,
+      body: fuller(copy.getInvolvedEventsBody, DEFAULT_COPY.getInvolvedEventsBody),
       cta: "SUBSCRIBE TO OUR NEWSLETTER",
       href: LINKS.newsletter,
     },
@@ -91,7 +96,7 @@ export default function GetInvolved() {
               <h3 className="mt-6 text-2xl font-bold uppercase leading-tight tracking-tight">
                 {title}
               </h3>
-              <div className="mt-4 grow space-y-4 text-base leading-snug">
+              <div className="mt-4 grow space-y-4 text-lg leading-snug">
                 {splitParagraphs(body).map((para, j) => (
                   <p key={j}>{para}</p>
                 ))}
@@ -112,14 +117,17 @@ export default function GetInvolved() {
         </div>
       </section>
 
-      {/* Closing call to action */}
-      <section className="border-t border-border">
-        <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
-          <p className="font-display text-5xl italic tracking-[-0.03em] text-brand lg:text-6xl">
+      {/* Closing call to action, on a tinted panel so it reads as its own moment. */}
+      <section className="px-4 pb-24 lg:px-8">
+        <div
+          {...reveal()}
+          className="mx-auto max-w-[1400px] rounded-3xl bg-brand-soft px-8 py-20 text-center lg:py-28"
+        >
+          <p className="font-display text-6xl italic leading-none tracking-[-0.04em] text-brand lg:text-8xl">
             All&apos;s Well
           </p>
-          <h2 className="heading-lg mt-4 uppercase">{copy.getInvolvedJoinHeading}</h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <h2 className="heading-xl mt-6 uppercase">{copy.getInvolvedJoinHeading}</h2>
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <PillButton href={copy.getInvolvedCoffeeChatUrl}>
               {copy.getInvolvedCoffeeChatButton}
             </PillButton>
@@ -127,7 +135,7 @@ export default function GetInvolved() {
               {copy.getInvolvedInterestFormButton}
             </PillButton>
           </div>
-          <p className="mt-10 text-base">
+          <p className="mt-12 text-lg">
             {copy.getInvolvedEmailPrompt}{" "}
             <a href={mailto(copy.contactEmail)} className="link-underline font-bold">
               {copy.contactEmail.trim()}
