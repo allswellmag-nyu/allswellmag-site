@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Instagram, Play, Images } from "lucide-react";
 import { LINKS, external } from "@/lib/links";
 import { useSiteCopy } from "@/lib/sanity";
-import { PillButton } from "@/components/ui-bits";
 import { reveal } from "@/lib/reveal";
 
 // The newest @allswellmag posts, from a Behold.so JSON feed (https://behold.so/docs/json-feeds).
@@ -43,7 +42,7 @@ function loadFeed(feedId: string) {
       })
       .then((feed) => (Array.isArray(feed) ? feed : (feed.posts ?? [])))
       .catch((err) => {
-        console.warn("Instagram feed unavailable; showing the Follow link only.", err);
+        console.warn("Instagram feed unavailable; showing the @allswellmag link only.", err);
         return null;
       });
     requests.set(feedId, request);
@@ -79,23 +78,21 @@ export function InstagramFeed() {
 
   return (
     <section className="mx-auto max-w-[1400px] px-8 py-20">
-      <div {...reveal()} className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h2 className="heading-lg uppercase">On Instagram</h2>
-          <a
-            href={LINKS.instagram}
-            {...external}
-            className="link-underline mt-3 inline-flex items-center gap-2 text-lg"
-          >
-            <Instagram className="size-5" strokeWidth={1.5} aria-hidden="true" />
-            @allswellmag
-          </a>
-        </div>
-        <PillButton href={LINKS.instagram}>FOLLOW US</PillButton>
+      <div {...reveal()}>
+        <h2 className="heading-lg uppercase">On Instagram</h2>
+        <a
+          href={LINKS.instagram}
+          {...external}
+          className="link-underline mt-3 inline-flex items-center gap-2 text-lg font-bold"
+        >
+          <Instagram className="size-5" strokeWidth={1.5} aria-hidden="true" />
+          @allswellmag
+          <span className="sr-only"> on Instagram (opens in a new tab)</span>
+        </a>
       </div>
 
       {posts !== null && (
-        <ul className="mt-10 grid grid-cols-2 items-start gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-10 grid grid-cols-2 items-start gap-4 md:grid-cols-3 lg:gap-8">
           {posts === undefined
             ? Array.from({ length: POST_COUNT }, (_, i) => (
                 <li key={i} aria-hidden="true" className="aspect-[4/5] animate-pulse bg-muted" />
@@ -107,7 +104,7 @@ export function InstagramFeed() {
                 const size = post.sizes?.medium ?? post.sizes?.small;
                 const aspectRatio = size ? `${size.width} / ${size.height}` : "4 / 5";
                 return (
-                  <li key={post.id} {...reveal(i % 6)}>
+                  <li key={post.id} {...reveal(i % 3)}>
                     <a
                       href={post.permalink}
                       {...external}
