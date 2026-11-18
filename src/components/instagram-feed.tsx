@@ -95,20 +95,24 @@ export function InstagramFeed() {
       </div>
 
       {posts !== null && (
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-10 grid grid-cols-2 items-start gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
           {posts === undefined
             ? Array.from({ length: POST_COUNT }, (_, i) => (
-                <li key={i} aria-hidden="true" className="aspect-square animate-pulse bg-muted" />
+                <li key={i} aria-hidden="true" className="aspect-[4/5] animate-pulse bg-muted" />
               ))
             : posts.map((post, i) => {
                 const src = imageFor(post);
                 const caption = (post.prunedCaption ?? post.caption ?? "").trim();
+                // Show each post whole, at its own shape (usually 4:5 portrait), not cropped.
+                const size = post.sizes?.medium ?? post.sizes?.small;
+                const aspectRatio = size ? `${size.width} / ${size.height}` : "4 / 5";
                 return (
                   <li key={post.id} {...reveal(i % 6)}>
                     <a
                       href={post.permalink}
                       {...external}
-                      className="img-frame group relative block aspect-square bg-brand-soft"
+                      className="img-frame group relative block bg-brand-soft"
+                      style={{ aspectRatio }}
                     >
                       {src && (
                         <img
@@ -116,7 +120,7 @@ export function InstagramFeed() {
                           alt={caption ? caption.slice(0, 140) : "Instagram post by @allswellmag"}
                           loading="lazy"
                           decoding="async"
-                          className="size-full object-cover"
+                          className="size-full object-contain"
                         />
                       )}
                       {post.mediaType !== "IMAGE" && (
