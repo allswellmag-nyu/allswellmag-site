@@ -74,7 +74,7 @@ export const DEFAULT_COPY = {
   getInvolvedHeading: "Get involved with All's Well",
   getInvolvedSubheading: "Connecting students with industry professionals",
   getInvolvedCoffeeChatButton: "COFFEE CHAT WITH US",
-  getInvolvedInterestFormButton: "APPLY",
+  getInvolvedInterestFormButton: "SUBMIT INTEREST FORM",
   getInvolvedWriteTitle: "WRITE WITH US",
   getInvolvedWriteBody:
     "Interview the founders, executives, and experts shaping beauty and wellness, and publish your pieces on the All's Well Substack. No experience needed: we'll help you land your first interview.",
