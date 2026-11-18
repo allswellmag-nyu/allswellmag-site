@@ -15,7 +15,10 @@ export const DEFAULT_COPY = {
   homeMissionBody:
     "All's Well gives NYU students a real foothold in the beauty and wellness industries before they graduate, through interviews, events, and community.",
   homeSubstack:
-    "Our interviews live on Substack. Follow along for career pathways from industry professionals and honest perspectives on what actually works.",
+    "Get every new interview in your inbox: career pathways from industry professionals and honest perspectives on what actually works.",
+  // The Behold.so JSON feed ID for @allswellmag (the last part of https://feeds.behold.so/<ID>).
+  // Empty shows a "Follow us" link in place of the posts.
+  instagramFeedId: "",
 
   aboutHeading: "We saw a gap. We filled it.",
   aboutBody: [
@@ -48,6 +51,12 @@ export const DEFAULT_COPY = {
     "ELLE Magazine",
     "and more",
   ],
+  // Logos for the names above, uploaded in the Studio. A name without a logo shows as text.
+  brandLogos: [] as {
+    _key: string;
+    name: string;
+    logo?: { asset?: { _ref: string }; alt?: string };
+  }[],
   workSubstack: "Our interviews live on Substack and cover the two things readers come back for:",
   workFocus: [
     {
@@ -65,7 +74,7 @@ export const DEFAULT_COPY = {
   getInvolvedHeading: "Get involved with All's Well",
   getInvolvedSubheading: "Connecting students with industry professionals",
   getInvolvedCoffeeChatButton: "COFFEE CHAT FORM",
-  getInvolvedSubstackButton: "SUBSTACK",
+  getInvolvedInterestFormButton: "INTEREST FORM",
   getInvolvedWriteTitle: "WRITE WITH US",
   getInvolvedWriteBody:
     "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",

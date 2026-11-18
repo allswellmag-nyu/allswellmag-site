@@ -2,6 +2,7 @@
 export const LINKS = {
   instagram: "https://www.instagram.com/allswellmag/",
   substack: "https://substack.com/@allswellmag",
+  newsletter: "https://allswellmag.substack.com/subscribe",
 } as const;
 
 // Props for an <a> that opens an external site in a new tab.
