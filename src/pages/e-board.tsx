@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { OutlineButton } from "@/components/ui-bits";
 import { NewsletterBand } from "@/components/newsletter-band";
 import { PageMeta } from "@/components/page-meta";
@@ -25,8 +26,12 @@ export default function EBoard() {
           </span>{" "}
           E-Board
         </h1>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-center text-lg leading-snug">
+          The students building All&apos;s Well. Reach out to any of us, or book a coffee chat
+          below.
+        </p>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {error ? (
             <EmptyNote>The e-board couldn't load. Please refresh the page.</EmptyNote>
           ) : !members ? (
@@ -45,19 +50,22 @@ export default function EBoard() {
                     className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
-                <h3 className="mt-5 text-xl font-bold">{m.position}</h3>
-                <p className="mt-1 text-lg">
-                  {m.name}
-                  {m.email && (
-                    <>
-                      {" | "}
-                      <a href={`mailto:${m.email}`} className="link-underline">
-                        {m.email}
-                      </a>
-                    </>
-                  )}
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                  {m.position}
                 </p>
-                {m.bio && <p className="mt-1 text-lg italic leading-snug">{m.bio}</p>}
+                <h3 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
+                {m.bio && (
+                  <p className="mt-2 whitespace-pre-line text-base leading-snug">{m.bio}</p>
+                )}
+                {m.email && (
+                  <a
+                    href={`mailto:${m.email}`}
+                    className="link-underline mt-3 inline-flex items-center gap-2 text-sm"
+                  >
+                    <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                    {m.email}
+                  </a>
+                )}
               </article>
             ))
           )}

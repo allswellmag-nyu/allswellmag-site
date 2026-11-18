@@ -71,7 +71,7 @@ export default function Home() {
           </p>
           <div
             {...reveal(3)}
-            className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8 lg:justify-center"
+            className="mx-8 mb-4 mt-6 flex flex-wrap gap-4 lg:m-0 lg:mt-8 lg:justify-center"
           >
             <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
           </div>
@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       {/* Who we are: the closing question sets up a short answer on its own line. */}
-      <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-24 text-center">
+      <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-16 text-center lg:py-24">
         <p className="text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl lg:text-4xl">
           {lead}
         </p>

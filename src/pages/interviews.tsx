@@ -31,7 +31,7 @@ export default function Interviews() {
           <div className="hero-scrim lg:hidden" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/25 to-transparent max-lg:hidden" />
         </div>
-        <div className="contents lg:absolute lg:inset-0 lg:flex lg:items-center lg:gap-10 lg:px-[6%]">
+        <div className="contents lg:absolute lg:inset-0 lg:flex lg:flex-col lg:items-start lg:justify-center lg:gap-8 lg:px-[6%]">
           <h1
             {...reveal(1)}
             className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[14ch] self-end text-4xl font-bold uppercase leading-[1.05] tracking-tight text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-5xl lg:text-foreground lg:drop-shadow-none"
