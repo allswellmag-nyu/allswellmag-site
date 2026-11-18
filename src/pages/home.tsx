@@ -86,20 +86,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Who we are: the closing question of the lead gets the brand accent. */}
-      <section {...reveal()} className="mx-auto max-w-[1100px] px-8 py-24 text-center">
-        <p className="text-balance text-2xl font-semibold sm:text-3xl leading-tight tracking-tight lg:text-[2.75rem]">
+      {/* Who we are: the closing question sets up a short answer on its own line. */}
+      <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-24 text-center">
+        <p className="text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl lg:text-4xl">
           {lead}
-          {punch && (
-            <>
-              {" "}
-              <span className="whitespace-nowrap font-display font-normal italic text-brand">
-                {punch}
-              </span>
-            </>
-          )}
         </p>
-        <p className="mx-auto mt-8 max-w-2xl text-balance text-lg leading-relaxed">
+        {punch && (
+          <p className="mt-6 text-4xl font-bold uppercase tracking-tight text-brand sm:text-5xl lg:text-6xl">
+            {punch}
+          </p>
+        )}
+        <div className="mx-auto mt-10 h-px w-16 bg-brand" />
+        <p className="mx-auto mt-10 max-w-2xl text-balance text-lg leading-relaxed">
           {copy.homeIntroBody}
         </p>
         <div className="mt-10">
@@ -107,12 +105,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Who we've interviewed */}
+      {/* Who we've interviewed: the honors and brands belong to the interviewees. */}
       <section className="bg-section">
         <div {...reveal()} className="mx-auto max-w-[1400px] px-8 py-20">
           <h2 className="heading-lg text-center uppercase">Who we&apos;ve interviewed</h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-lg leading-snug">
-            Founders and professionals recognized by the industry&apos;s biggest names.
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-lg leading-snug">
+            We&apos;ve sat down with founders and professionals whose work has been recognized by
+            leading publications, and who have built careers at some of the biggest names in beauty.
           </p>
           <BrandLogoWall className="mt-12" />
         </div>
