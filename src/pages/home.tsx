@@ -92,7 +92,7 @@ export default function Home() {
           {lead}
         </p>
         {punch && (
-          <p className="mt-6 text-4xl font-bold uppercase tracking-tight text-brand sm:text-5xl lg:text-6xl">
+          <p className="mt-4 text-2xl font-semibold tracking-tight text-brand sm:text-3xl lg:text-4xl">
             {punch}
           </p>
         )}
