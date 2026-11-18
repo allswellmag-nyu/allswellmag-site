@@ -9,36 +9,38 @@ const nameKey = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase()
 const isFiller = (name: string) => /^(and|&)\s+(more|others)\.?$/i.test(name.trim());
 
 // Logos shipped with the site (public/logos), keyed by the names in "Our Work". `h` is the
-// display height in px, tuned per logo so wide and tall wordmarks look the same weight.
-// A logo uploaded in the Studio (Site Text → Our Work → Logos) replaces the one here.
+// display height in px inside a tile, tuned per logo so wide and tall wordmarks carry the same
+// visual weight. A logo uploaded in the Studio (Site Text → Our Work → Logos) replaces the one here.
 const BUNDLED: Record<string, { src: string; h: number }> = {
-  "vogue business": { src: "/logos/vogue-business.svg", h: 38 },
-  "forbes 30 under 30": { src: "/logos/forbes.svg", h: 30 },
-  forbes: { src: "/logos/forbes.svg", h: 30 },
-  time: { src: "/logos/time.svg", h: 32 },
-  "the wall street journal": { src: "/logos/wsj.svg", h: 17 },
-  cosmopolitan: { src: "/logos/cosmopolitan.svg", h: 24 },
-  "l'oréal groupe": { src: "/logos/loreal.svg", h: 24 },
-  "l'oréal": { src: "/logos/loreal.svg", h: 24 },
-  "tarte cosmetics": { src: "/logos/tarte.png", h: 38 },
-  tarte: { src: "/logos/tarte.png", h: 38 },
-  "fazit beauty": { src: "/logos/fazit.png", h: 30 },
-  fazit: { src: "/logos/fazit.png", h: 30 },
-  "e.l.f. beauty": { src: "/logos/elf.png", h: 40 },
-  "e.l.f. cosmetics": { src: "/logos/elf.png", h: 40 },
-  "elle magazine": { src: "/logos/elle.svg", h: 30 },
-  elle: { src: "/logos/elle.svg", h: 30 },
+  "vogue business": { src: "/logos/vogue-business.svg", h: 52 },
+  "forbes 30 under 30": { src: "/logos/forbes.svg", h: 38 },
+  forbes: { src: "/logos/forbes.svg", h: 38 },
+  time: { src: "/logos/time.svg", h: 38 },
+  "the wall street journal": { src: "/logos/wsj.svg", h: 22 },
+  cosmopolitan: { src: "/logos/cosmopolitan.svg", h: 32 },
+  "l'oréal groupe": { src: "/logos/loreal.svg", h: 30 },
+  "l'oréal": { src: "/logos/loreal.svg", h: 30 },
+  "tarte cosmetics": { src: "/logos/tarte.png", h: 48 },
+  tarte: { src: "/logos/tarte.png", h: 48 },
+  "fazit beauty": { src: "/logos/fazit.png", h: 40 },
+  fazit: { src: "/logos/fazit.png", h: 40 },
+  "e.l.f. beauty": { src: "/logos/elf.png", h: 64 },
+  "e.l.f. cosmetics": { src: "/logos/elf.png", h: 64 },
+  "elle magazine": { src: "/logos/elle.svg", h: 38 },
+  elle: { src: "/logos/elle.svg", h: 38 },
 };
 
-// The publications and brands from "Our Work" in the Site Text document, as a row of logos.
-// A name with no logo anywhere shows as a text wordmark so the row never drops a brand.
+// One logo per white tile, tiles in centered rows so a short last row still sits in the middle.
+// Two tiles a row on phones, three on tablets, five on wide screens (or three when `compact`).
 export function BrandLogos({
   label,
   names,
+  compact = false,
   className,
 }: {
   label: string;
   names: string[];
+  compact?: boolean;
   className?: string;
 }) {
   const copy = useSiteCopy();
@@ -52,23 +54,30 @@ export function BrandLogos({
 
   return (
     <div className={className}>
-      <h3 className="text-sm font-bold uppercase tracking-wide">{label}</h3>
-      <ul className="mt-6 flex flex-wrap items-center gap-x-12 gap-y-8">
+      <h3 className="text-center text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        {label}
+      </h3>
+      <ul className="mt-6 flex flex-wrap justify-center gap-4">
         {brands.map((name) => {
           const key = nameKey(name);
           const logo = uploaded.get(key);
           const bundled = BUNDLED[key];
-          // Logos show in their own colors.
-          const img = "max-w-[15rem] object-contain";
+          const img = "max-w-full object-contain";
           return (
-            <li key={name} className="flex h-11 items-center">
+            <li
+              key={name}
+              className={cn(
+                "flex h-28 basis-[calc(50%-0.5rem)] items-center justify-center rounded-2xl bg-white px-4 shadow-[var(--shadow-soft)] sm:basis-[calc(33.333%-0.667rem)] sm:px-6",
+                !compact && "lg:basis-[calc(20%-0.8rem)]",
+              )}
+            >
               {logo ? (
                 <img
-                  src={sanityLogoUrl(logo, 40)}
+                  src={sanityLogoUrl(logo, 96)}
                   alt={logo.alt || name}
                   loading="lazy"
                   decoding="async"
-                  className={cn("h-9", img)}
+                  className={cn("h-11", img)}
                 />
               ) : bundled ? (
                 <img
@@ -80,7 +89,7 @@ export function BrandLogos({
                   className={img}
                 />
               ) : (
-                <span className="whitespace-nowrap font-display text-2xl italic leading-none tracking-tight">
+                <span className="text-center font-display text-2xl italic leading-tight tracking-tight">
                   {name}
                 </span>
               )}
@@ -93,12 +102,18 @@ export function BrandLogos({
 }
 
 // Both lists from "Our Work": who recognized the interviewees, and the brands they work with.
-export function BrandLogoWall({ className }: { className?: string }) {
+export function BrandLogoWall({
+  compact = false,
+  className,
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   const copy = useSiteCopy();
   return (
     <div className={cn("space-y-12", className)}>
-      <BrandLogos label="Recognized by" names={copy.workRecognizedBy} />
-      <BrandLogos label="Across brands including" names={copy.workBrands} />
+      <BrandLogos label="Recognized by" names={copy.workRecognizedBy} compact={compact} />
+      <BrandLogos label="Across brands including" names={copy.workBrands} compact={compact} />
     </div>
   );
 }
