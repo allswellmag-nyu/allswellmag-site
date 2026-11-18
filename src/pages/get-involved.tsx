@@ -1,5 +1,5 @@
-import { LINKS, mailto } from "@/lib/links";
-import { OutlineButton, PillButton } from "@/components/ui-bits";
+import { mailto } from "@/lib/links";
+import { PillButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
@@ -13,7 +13,7 @@ export default function GetInvolved() {
     <div>
       <PageMeta
         title="Get Involved — All's Well"
-        description="Join the All's Well community: coffee chat our e-board and subscribe to our Substack."
+        description="Join the All's Well community: fill out our interest form or book a coffee chat with our e-board."
         ogDescription="Join the All's Well community."
       />
       {/* Laid out like the home hero: heading on a screen-filling photo on phones. */}
@@ -28,11 +28,17 @@ export default function GetInvolved() {
           <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
             {copy.getInvolvedSubheading}
           </p>
-          <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
+          {/* The interest form sits right under the coffee chat button; same width, stacked. */}
+          <div
+            {...reveal(2)}
+            className="mx-8 mb-16 mt-8 flex w-fit flex-col items-stretch gap-4 text-center lg:m-0 lg:mt-8"
+          >
             <PillButton href={copy.getInvolvedCoffeeChatUrl}>
               {copy.getInvolvedCoffeeChatButton}
             </PillButton>
-            <PillButton href={LINKS.substack}>{copy.getInvolvedSubstackButton}</PillButton>
+            <PillButton href={copy.getInvolvedInterestFormUrl}>
+              {copy.getInvolvedInterestFormButton}
+            </PillButton>
           </div>
         </div>
         <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2">
@@ -45,37 +51,31 @@ export default function GetInvolved() {
         </div>
       </section>
 
+      {/* Ways to get involved, with the contact email under them. */}
       <section className="bg-section">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-8 py-20 text-center md:grid-cols-2">
-          {[
-            { title: copy.getInvolvedWriteTitle, body: copy.getInvolvedWriteBody },
-            { title: copy.getInvolvedEventsTitle, body: copy.getInvolvedEventsBody },
-          ].map(({ title, body }, i) => (
-            <div key={i} {...reveal(i)} className="flex flex-col items-center">
-              <h2 className="text-4xl font-bold tracking-tight">{title}</h2>
-              {splitParagraphs(body).map((para, j) => (
-                <p key={j} className="mt-6 max-w-md text-base leading-snug">
-                  {para}
-                </p>
-              ))}
-            </div>
-          ))}
+        <div className="mx-auto max-w-[1200px] px-8 py-20 text-center">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+            {[
+              { title: copy.getInvolvedWriteTitle, body: copy.getInvolvedWriteBody },
+              { title: copy.getInvolvedEventsTitle, body: copy.getInvolvedEventsBody },
+            ].map(({ title, body }, i) => (
+              <div key={i} {...reveal(i)} className="flex flex-col items-center">
+                <h2 className="text-4xl font-bold tracking-tight">{title}</h2>
+                {splitParagraphs(body).map((para, j) => (
+                  <p key={j} className="mt-6 max-w-md text-base leading-snug">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+          <p {...reveal()} className="mt-16 text-base">
+            {copy.getInvolvedEmailPrompt}{" "}
+            <a href={mailto(copy.contactEmail)} className="link-underline font-bold">
+              {copy.contactEmail.trim()}
+            </a>
+          </p>
         </div>
-      </section>
-
-      <section {...reveal()} className="mx-auto max-w-[1400px] px-8 py-24 text-center">
-        <h2 className="heading-lg uppercase">{copy.getInvolvedJoinHeading}</h2>
-        <div className="mt-8 flex justify-center">
-          <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>
-            {copy.getInvolvedJoinCoffeeChatButton}
-          </OutlineButton>
-        </div>
-        <p className="mt-8 text-base">
-          {copy.getInvolvedEmailPrompt}{" "}
-          <a href={mailto(copy.contactEmail)} className="link-underline">
-            {copy.contactEmail.trim()}
-          </a>
-        </p>
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import { LINKS } from "@/lib/links";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import { PillButton, EventRow } from "@/components/ui-bits";
+import { PillButton } from "@/components/ui-bits";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
@@ -9,8 +9,26 @@ import { useSiteCopy } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { COVER_FRAME, InterviewCard } from "@/components/interview-card";
 import { useInterviews } from "@/lib/interviews";
-import { OurWork } from "@/components/our-work";
+import { BrandLogoWall } from "@/components/brand-logos";
+import { InstagramFeed } from "@/components/instagram-feed";
 
+function ArrowLink({ to, children }: { to: string; children: string }) {
+  return (
+    <Link
+      to={to}
+      className="group inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
+    >
+      {children}{" "}
+      <ArrowRight
+        className="size-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+        strokeWidth={1.25}
+      />
+    </Link>
+  );
+}
+
+// Home, top to bottom: hero, who we are, who we've interviewed, latest interviews, Instagram,
+// newsletter.
 export default function Home() {
   const { data: interviews, error } = useInterviews();
   const latest = interviews?.slice(0, 3);
@@ -23,23 +41,28 @@ export default function Home() {
         description="All's Well is the first organization at NYU dedicated to the beauty and wellness industries, connecting students with the founders, executives, and experts shaping them."
         ogDescription="NYU's beauty and wellness media and networking organization."
       />
-      {/* Hero: text beside the photo from lg. On phones the text wrapper dissolves so the
-          heading sits on a screen-filling photo, with the rest just below it. */}
+      {/* Hero: wordmark and text beside the photo from lg. On phones the text wrapper dissolves
+          so the heading sits on a screen-filling photo (the header carries the wordmark there). */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
         <div className="contents lg:flex lg:flex-col lg:justify-center lg:py-16 lg:pl-[6%] lg:pr-12">
-          <h1
+          <p
             {...reveal(0)}
+            className="mb-6 hidden font-display text-7xl italic leading-none tracking-[-0.05em] text-brand lg:block xl:text-8xl"
+          >
+            All&apos;s Well
+          </p>
+          <h1
+            {...reveal(1)}
             className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
           >
             {copy.homeHeading}
           </h1>
-          <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
+          <p {...reveal(2)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
             {copy.homeSubheading}
           </p>
-          <div {...reveal(2)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
+          <div {...reveal(3)} className="mx-8 mb-16 mt-8 flex flex-wrap gap-4 lg:m-0 lg:mt-8">
             <PillButton href="/get-involved">JOIN US</PillButton>
-            <PillButton href="/interviews">OUR WORK</PillButton>
-            <PillButton href={LINKS.instagram}>FOLLOW US @ALLSWELLMAG</PillButton>
+            <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
           </div>
         </div>
         <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2 lg:min-h-[640px]">
@@ -52,42 +75,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Intro */}
+      {/* Who we are */}
       <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-20 text-center">
         <p className="text-2xl leading-snug lg:text-3xl">{copy.homeIntroLead}</p>
         <p className="mx-auto mt-8 max-w-2xl text-base leading-snug">{copy.homeIntroBody}</p>
+        <div className="mt-8">
+          <ArrowLink to="/about">LEARN MORE ABOUT US</ArrowLink>
+        </div>
       </section>
 
-      {/* About / Mission */}
+      {/* Who we've interviewed */}
       <section className="bg-section">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-8 py-20 text-center md:grid-cols-2">
-          {[
-            { title: copy.homeAboutTitle, body: copy.homeAboutBody },
-            { title: copy.homeMissionTitle, body: copy.homeMissionBody },
-          ].map((block, i) => (
-            <div key={i} {...reveal(i)} className="flex flex-col items-center">
-              <h2 className="max-w-[14ch] text-4xl font-bold uppercase tracking-tight">
-                {block.title}
-              </h2>
-              <p className="mt-6 max-w-md text-base leading-snug">{block.body}</p>
-              <Link
-                to="/about"
-                className="group mt-7 inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
-              >
-                LEARN MORE{" "}
-                <ArrowRight
-                  className="size-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
-                  strokeWidth={1.25}
-                />
-              </Link>
-            </div>
-          ))}
+        <div {...reveal()} className="mx-auto max-w-[1400px] px-8 py-16">
+          <p className="max-w-xl text-lg leading-snug">{copy.workIntro}</p>
+          <BrandLogoWall className="mt-10" />
         </div>
       </section>
 
       {/* Latest interviews */}
       <section className="mx-auto max-w-[1400px] px-8 py-20">
-        <h2 className="heading-lg uppercase">Latest Interviews</h2>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="heading-lg uppercase">Latest Interviews</h2>
+          <ArrowLink to="/interviews">SEE ALL INTERVIEWS</ArrowLink>
+        </div>
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
           {error ? (
             <EmptyNote>Interviews couldn't load. Please refresh the page.</EmptyNote>
@@ -103,42 +113,24 @@ export default function Home() {
             ))
           )}
         </div>
-        <Link
-          to="/interviews"
-          className="group mt-10 inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
-        >
-          SEE ALL INTERVIEWS{" "}
-          <ArrowRight
-            className="size-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
-            strokeWidth={1.25}
-          />
-        </Link>
       </section>
 
-      {/* Substack */}
-      <section {...reveal()} className="mx-auto max-w-[1400px] px-8 pb-24">
-        <h2 className="heading-lg uppercase">
-          Stay in the loop. Subscribe to our <span className="italic">Substack</span>
-        </h2>
-        <p className="mt-6 max-w-xl text-base leading-snug">{copy.homeSubstack}</p>
-        <div className="mt-8">
-          <PillButton href={LINKS.substack}>SUBSTACK</PillButton>
-        </div>
-      </section>
+      <div className="border-t border-border" />
+      <InstagramFeed />
 
-      <OurWork />
-
-      {/* Upcoming events */}
+      {/* Newsletter */}
       <section className="bg-section">
-        <div className="mx-auto max-w-[1400px] px-8 py-20">
-          <h2 className="heading-lg uppercase">Upcoming Events</h2>
-          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3">
-            {["15", "21", "26"].map((day, i) => (
-              <div key={day} {...reveal(i)}>
-                <EventRow month="JUNE" day={day} />
-              </div>
-            ))}
+        <div
+          {...reveal()}
+          className="mx-auto flex max-w-[1400px] flex-col items-start gap-8 px-8 py-20 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div>
+            <h2 className="heading-lg uppercase">Stay in the loop</h2>
+            <p className="mt-5 max-w-xl text-base leading-snug">{copy.homeSubstack}</p>
           </div>
+          <PillButton href={LINKS.newsletter} className="shrink-0">
+            SUBSCRIBE TO OUR NEWSLETTER
+          </PillButton>
         </div>
       </section>
     </div>

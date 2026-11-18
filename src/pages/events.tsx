@@ -1,4 +1,5 @@
-import { EventRow } from "@/components/ui-bits";
+import { PillButton } from "@/components/ui-bits";
+import { LINKS } from "@/lib/links";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
@@ -8,7 +9,7 @@ export default function Events() {
     <div>
       <PageMeta
         title="Events — All's Well"
-        description="Upcoming All's Well events you can't miss, plus recaps of our past events."
+        description="All's Well events are coming soon. Follow @allswellmag or subscribe to our newsletter to hear first."
         ogDescription="What is happening at All's Well."
       />
       <section className="relative overflow-hidden">
@@ -29,43 +30,21 @@ export default function Events() {
         </h1>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-8 py-20">
-        <h2 className="heading-lg uppercase">Upcoming events you can&apos;t miss</h2>
-        <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} {...reveal(i % 2)}>
-              <EventRow month="JUNE" day="15" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1400px] px-8 pb-24">
-        <h2 className="heading-lg uppercase">The past event recap</h2>
-        <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <article key={i} {...reveal(i)}>
-              <h3 className="max-w-[12ch] text-4xl font-bold leading-[1.05] tracking-tight">
-                Event Name: And Subtitle
-              </h3>
-              <p className="mt-4 text-base">Date</p>
-              <button
-                type="button"
-                className="link-underline mt-1 cursor-pointer text-base font-bold"
-              >
-                See the recap
-              </button>
-              <div className="img-frame mt-6">
-                <img
-                  decoding="async"
-                  loading="lazy"
-                  src="/images/recap-1.jpg"
-                  alt="Past event"
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-            </article>
-          ))}
+      {/* No events are scheduled yet. When there are, list them here. */}
+      <section className="bg-section">
+        <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            Events
+          </p>
+          <h2 className="heading-lg mt-4 uppercase">Coming soon</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
+            We&apos;re planning our next events now. Follow us on Instagram or subscribe to our
+            newsletter to be the first to hear when they&apos;re announced.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <PillButton href={LINKS.instagram}>FOLLOW @ALLSWELLMAG</PillButton>
+            <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
+          </div>
         </div>
       </section>
     </div>
