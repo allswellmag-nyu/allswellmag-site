@@ -38,7 +38,7 @@ export default function Interviews() {
           >
             Read all our interviews on Substack
           </h1>
-          <div {...reveal(2)} className="mx-8 mt-10 shrink-0 lg:m-0">
+          <div {...reveal(2)} className="mx-8 mt-10 shrink-0 justify-self-center lg:m-0">
             <OutlineButton href={LINKS.substack}>SUBSTACK</OutlineButton>
           </div>
         </div>
