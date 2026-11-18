@@ -77,10 +77,10 @@ export const DEFAULT_COPY = {
   getInvolvedInterestFormButton: "APPLY",
   getInvolvedWriteTitle: "WRITE WITH US",
   getInvolvedWriteBody:
-    "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
+    "Interview the founders, executives, and experts shaping beauty and wellness, and publish your pieces on the All's Well Substack. No experience needed: we'll help you land your first interview.",
   getInvolvedEventsTitle: "COME TO OUR EVENTS",
   getInvolvedEventsBody:
-    "Insert short mission statement. Connecting students with industry professionals. Insert short mission statement. Connecting students with industry professionals.",
+    "Panels, workshops, and meetups that put you in the room with the people building these industries. Our first events are coming soon, so subscribe to hear about them first.",
   getInvolvedChatTitle: "COFFEE CHAT WITH OUR E\u2011BOARD",
   getInvolvedChatBody:
     "Meet a member of our e-board one-on-one to talk about the industry, open roles, and how you can get involved.",
