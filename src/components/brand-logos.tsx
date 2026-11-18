@@ -101,7 +101,8 @@ export function BrandLogos({
   );
 }
 
-// Both lists from "Our Work": who recognized the interviewees, and the brands they work with.
+// Both lists from "Our Work". The labels make clear these are honors and employers of the people
+// All's Well interviewed, not of All's Well itself.
 export function BrandLogoWall({
   compact = false,
   className,
@@ -112,8 +113,16 @@ export function BrandLogoWall({
   const copy = useSiteCopy();
   return (
     <div className={cn("space-y-12", className)}>
-      <BrandLogos label="Recognized by" names={copy.workRecognizedBy} compact={compact} />
-      <BrandLogos label="Across brands including" names={copy.workBrands} compact={compact} />
+      <BrandLogos
+        label="Our interviewees have been recognized by"
+        names={copy.workRecognizedBy}
+        compact={compact}
+      />
+      <BrandLogos
+        label="Our interviewees have worked with brands including"
+        names={copy.workBrands}
+        compact={compact}
+      />
     </div>
   );
 }
