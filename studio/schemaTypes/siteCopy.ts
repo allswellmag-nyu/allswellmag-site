@@ -43,8 +43,8 @@ const RETIRED = new Set([
   "homeAboutBody",
   "homeMissionTitle",
   "homeMissionBody",
-  "getInvolvedJoinHeading",
   "getInvolvedJoinCoffeeChatButton",
+  "workIntro",
 ]);
 
 // Get Involved fields start empty, so show the bundled text (src/lib/default-copy.ts) as a
@@ -109,7 +109,7 @@ const fields = [
       title: "Instagram feed ID",
       type: "string",
       description:
-        "Feed ID from behold.so for the live @allswellmag grid on the home page (the part after feeds.behold.so/). New posts appear on their own. Leave empty to show a Follow us link instead.",
+        "Feed ID from behold.so for the live @allswellmag grid on the home page (the part after feeds.behold.so/). New posts appear on their own. Leave empty to use the feed built into the site.",
       group: "home",
       validation: (rule) => rule.regex(/^[A-Za-z0-9]+$/, { name: "feed ID (letters and numbers)" }),
     }),
@@ -205,7 +205,7 @@ const fields = [
       line(
         "getInvolvedCoffeeChatButton",
         "Top button: coffee chat",
-        "Label of the first button under the subheading.",
+        "Label of the coffee chat buttons on this page and the E-Board page.",
         "getInvolved",
       ),
     ),
@@ -213,7 +213,7 @@ const fields = [
       line(
         "getInvolvedInterestFormButton",
         "Top button: interest form",
-        "Label of the interest form button, just under the coffee chat button.",
+        "Label of the interest form buttons, e.g. APPLY.",
         "getInvolved",
       ),
     ),
@@ -221,7 +221,7 @@ const fields = [
       line(
         "getInvolvedWriteTitle",
         "Write with us: title",
-        "Left block in the gray band.",
+        "First card under Ways to get involved.",
         "getInvolved",
       ),
     ),
@@ -237,7 +237,7 @@ const fields = [
       line(
         "getInvolvedEventsTitle",
         "Events: title",
-        "Right block in the gray band.",
+        "Second card under Ways to get involved.",
         "getInvolved",
       ),
     ),
@@ -245,6 +245,22 @@ const fields = [
       paragraph(
         "getInvolvedEventsBody",
         "Events: text",
+        "Leave a blank line between paragraphs.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      line(
+        "getInvolvedChatTitle",
+        "Coffee chat: title",
+        "Third card under Ways to get involved.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      paragraph(
+        "getInvolvedChatBody",
+        "Coffee chat: text",
         "Leave a blank line between paragraphs.",
         "getInvolved",
       ),
