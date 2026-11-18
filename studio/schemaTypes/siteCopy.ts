@@ -213,7 +213,7 @@ const fields = [
       line(
         "getInvolvedInterestFormButton",
         "Top button: interest form",
-        "Label of the interest form buttons, e.g. APPLY.",
+        "Label of the interest form buttons, e.g. SUBMIT INTEREST FORM.",
         "getInvolved",
       ),
     ),
