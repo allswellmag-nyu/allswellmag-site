@@ -4,12 +4,13 @@ import { useSiteCopy } from "@/lib/sanity";
 import { Link, NavLink, useLocation } from "react-router";
 import { Instagram, Mail, Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/wordmark";
+import { SiteSearch } from "@/components/site-search";
 
 const nav = [
   { label: "ABOUT", to: "/about" },
   { label: "EVENTS", to: "/events" },
   { label: "INTERVIEWS", to: "/interviews" },
-  { label: "E-BOARD", to: "/e-board" },
+  { label: "LEADERSHIP", to: "/e-board" },
   { label: "GET INVOLVED", to: "/get-involved" },
 ] as const;
 
@@ -46,6 +47,7 @@ export function SiteHeader() {
             </NavLink>
           ))}
           <div className="ml-6 flex items-center gap-3">
+            <SiteSearch />
             <a href={LINKS.instagram} {...external} aria-label="Instagram" className="icon-hover">
               <Instagram className="size-5" strokeWidth={1.5} />
             </a>
@@ -55,20 +57,23 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="-mr-2 p-2 md:hidden"
-        >
-          {open ? (
-            <X className="size-6" strokeWidth={1.5} />
-          ) : (
-            <Menu className="size-6" strokeWidth={1.5} />
-          )}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <SiteSearch />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="-mr-2 p-2"
+          >
+            {open ? (
+              <X className="size-6" strokeWidth={1.5} />
+            ) : (
+              <Menu className="size-6" strokeWidth={1.5} />
+            )}
+          </button>
+        </div>
       </div>
 
       {open && (

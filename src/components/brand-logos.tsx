@@ -54,7 +54,7 @@ export function BrandLogos({
 
   return (
     <div className={className}>
-      <h3 className="text-center text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+      <h3 className="text-center text-sm font-bold uppercase tracking-[0.2em] text-foreground">
         {label}
       </h3>
       <ul className="mt-6 flex flex-wrap justify-center gap-4">

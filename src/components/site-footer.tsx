@@ -8,7 +8,7 @@ const explore = [
   { label: "About", to: "/about" },
   { label: "Events", to: "/events" },
   { label: "Interviews", to: "/interviews" },
-  { label: "E-Board", to: "/e-board" },
+  { label: "Leadership", to: "/e-board" },
   { label: "Get Involved", to: "/get-involved" },
 ] as const;
 

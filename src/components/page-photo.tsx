@@ -26,9 +26,9 @@ const BUNDLED: Record<PagePhotoSlot, { src: string; alt: string; position: strin
     position: "50% 50%",
   },
   interviewsHero: {
-    src: "/images/interviews-hero.jpg",
-    alt: "Salt & Stone body care products on glass shelves",
-    position: "50% 30%",
+    src: "/photos/interviews-hero.jpg",
+    alt: "Woman wrapped in a white robe wearing under-eye patches",
+    position: "50% 40%",
   },
   eboardGroup: {
     src: "/images/eboard-group.jpg",
