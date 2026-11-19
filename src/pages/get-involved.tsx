@@ -54,21 +54,12 @@ export default function GetInvolved() {
           >
             {copy.getInvolvedHeading}
           </h1>
-          <p {...reveal(1)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mt-5">
+          <p
+            {...reveal(1)}
+            className="mx-8 mb-12 mt-8 max-w-md text-xl leading-snug lg:mx-0 lg:mb-0 lg:mt-5"
+          >
             {copy.getInvolvedSubheading}
           </p>
-          {/* Apply sits right under the coffee chat button; each button fits its own label. */}
-          <div
-            {...reveal(2)}
-            className="mx-8 mb-16 mt-8 flex flex-col items-start gap-4 lg:m-0 lg:mt-8"
-          >
-            <PillButton href={copy.getInvolvedCoffeeChatUrl}>
-              {copy.getInvolvedCoffeeChatButton}
-            </PillButton>
-            <PillButton href={copy.getInvolvedInterestFormUrl}>
-              {copy.getInvolvedInterestFormButton}
-            </PillButton>
-          </div>
         </div>
         <div className="relative col-start-1 row-start-1 overflow-hidden max-lg:hero-fill lg:col-start-2">
           <PagePhoto
