@@ -5,7 +5,7 @@ export const DEFAULT_COPY = {
   homeHeading: "NYU's beauty & wellness media and networking organization",
   homeSubheading: "The first organization at NYU dedicated to the beauty and wellness industries.",
   homeIntroLead:
-    "The beauty and wellness industries are worth trillions combined. Countless students want to build careers within them. The access most students have to either? Almost none.",
+    "The beauty and wellness industries are worth trillions combined. Countless students want to build careers within them. The access most students have? Almost none.",
   homeIntroBody:
     "All's Well brings you straight to the founders, executives, and experts shaping these industries right now, so you know how to stand out, avoid mistakes, and build something lasting.",
   homeAboutTitle: "We saw a gap. We filled it.",
