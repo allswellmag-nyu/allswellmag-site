@@ -99,10 +99,10 @@ export function mergeInterviews(docs: Interview[], posts: SubstackPost[]): FeedI
 // Props for an <img> of a Substack cover. Substack's image CDN resizes it, like Sanity's does.
 export function substackImg(src: string, sizes: string) {
   const url = (w: number) =>
-    `https://substackcdn.com/image/fetch/w_${w},c_limit,f_auto,q_auto:good,fl_progressive:steep/${encodeURIComponent(src)}`;
+    `https://substackcdn.com/image/fetch/w_${w},c_limit,f_auto,q_auto:best,fl_progressive:steep/${encodeURIComponent(src)}`;
   return {
     src: url(800),
-    srcSet: [400, 800, 1200].map((w) => `${url(w)} ${w}w`).join(", "),
+    srcSet: [400, 800, 1200, 1600].map((w) => `${url(w)} ${w}w`).join(", "),
     sizes,
   };
 }
