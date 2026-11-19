@@ -4,7 +4,8 @@
 // Sources, in order: Substack's archive API (unofficial, but it has every byline and the
 // subtitle), then the RSS feed (official, but only the first byline and no subtitle). If both
 // fail, the response is an empty list and the site shows the Sanity interviews alone.
-// Vercel's CDN caches the response, so Substack sees a few requests an hour at most.
+// Vercel's CDN caches the response, so Substack sees a request every few minutes at most, and a new post shows on the site within
+// about five minutes of publishing.
 //
 // GET /api/interviews?text=1 adds each post's full text, for site search. It's a separate request
 // (made when someone opens search) so pages that only show cards don't download every article.
@@ -19,7 +20,7 @@ const MAX_PAGES = 10; // The archive API returns 12 posts a page.
 const TIMEOUT_MS = 5000;
 const USER_AGENT = "AllsWellSite/1.0 (+https://www.allswellmag.com)";
 
-const CACHE_OK = "public, max-age=0, s-maxage=900, stale-while-revalidate=86400";
+const CACHE_OK = "public, max-age=0, s-maxage=300, stale-while-revalidate=86400";
 const CACHE_TEXT = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
 const TEXT_CONCURRENCY = 6; // Post-text requests to Substack at a time.
 // Failures still answer 200 with no posts: Vercel's CDN doesn't cache 5xx responses, and a
