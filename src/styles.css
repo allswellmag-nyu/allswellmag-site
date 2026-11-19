@@ -10,8 +10,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  /* The All's Well wordmark only: Bodoni Moda, a free web cut of the Bauer Bodoni design. */
-  --font-display: "Bodoni Moda", "Bauer Bodoni", Didot, Georgia, serif;
+  /* The All's Well wordmark is an image (public/logo.svg, components/wordmark.tsx). */
+  --font-display: Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -67,15 +67,6 @@
 @layer base {
   * {
     border-color: var(--color-border);
-  }
-
-  /* Bodoni's capitals run taller than the Playfair Display the wordmark used before; matching cap
-     heights keeps the wordmark the same size. */
-  .font-display {
-    font-size-adjust: cap-height 0.71;
-    /* Bodoni Moda's display cut thins the hairlines to near nothing at logo sizes; a text cut
-       keeps them visible, closer to Bauer Bodoni. */
-    font-variation-settings: "opsz" 28;
   }
 
   body {
