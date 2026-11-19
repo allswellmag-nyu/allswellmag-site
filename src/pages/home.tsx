@@ -17,7 +17,7 @@ function ArrowLink({ to, children }: { to: string; children: string }) {
   return (
     <Link
       to={to}
-      className="group inline-flex items-center gap-3 text-base tracking-wide transition-opacity hover:opacity-70"
+      className="group inline-flex items-center gap-3 text-base font-semibold tracking-wide transition-opacity hover:opacity-70"
     >
       {children}{" "}
       <ArrowRight
@@ -61,10 +61,11 @@ export default function Home() {
             </p>
             <h1
               {...reveal(1)}
-              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase lg:mx-auto text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-foreground lg:drop-shadow-none"
+              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-2xl lg:font-semibold lg:leading-snug lg:tracking-[0.06em] lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
             >
               {copy.homeHeading}
             </h1>
+            <div aria-hidden="true" className="mx-auto mt-8 hidden h-px w-16 bg-brand lg:block" />
           </div>
           <p {...reveal(2)} className="mx-8 mt-8 max-w-md text-xl leading-snug lg:mx-auto lg:mt-5">
             {copy.homeSubheading}
@@ -97,7 +98,7 @@ export default function Home() {
           </p>
         )}
         <div className="mx-auto mt-10 h-px w-16 bg-brand" />
-        <p className="mx-auto mt-10 max-w-2xl text-balance text-lg leading-relaxed">
+        <p className="mx-auto mt-10 max-w-3xl text-balance text-xl font-medium leading-relaxed lg:text-[1.375rem]">
           {copy.homeIntroBody}
         </p>
         <div className="mt-10">
