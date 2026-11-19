@@ -1,12 +1,16 @@
+import { Mail } from "lucide-react";
 import { OutlineButton } from "@/components/ui-bits";
+import { NewsletterBand } from "@/components/newsletter-band";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type EBoardMember } from "@/lib/sanity";
+import { useSiteCopy } from "@/lib/sanity";
+import { headshot, useLeadership } from "@/lib/leadership";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { Wordmark } from "@/components/wordmark";
 
 export default function EBoard() {
-  const { data: members, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
+  const { data: members, error } = useLeadership();
   const copy = useSiteCopy();
 
   return (
@@ -17,15 +21,14 @@ export default function EBoard() {
         ogDescription="Meet the All's Well e-board."
       />
       <section className="mx-auto max-w-[1400px] px-8 pb-10 pt-16">
-        <h1 className="text-center text-5xl font-bold uppercase tracking-tight lg:text-6xl">
-          Meet the{" "}
-          <span className="font-display italic capitalize tracking-[-0.05em] text-brand">
-            All&apos;s Well
-          </span>{" "}
-          E-Board
+        <h1 className="text-center text-5xl display-caps uppercase lg:text-6xl">
+          Meet the <Wordmark /> E-Board
         </h1>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-center text-lg leading-snug">
+          The students building All&apos;s Well.
+        </p>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-12 gap-y-14 md:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {error ? (
             <EmptyNote>The e-board couldn't load. Please refresh the page.</EmptyNote>
           ) : !members ? (
@@ -39,24 +42,27 @@ export default function EBoard() {
                   <img
                     decoding="async"
                     loading="lazy"
-                    {...sanityImg(m.photo, 4 / 5)}
+                    {...headshot(m)}
                     alt={m.photo.alt ?? m.name}
                     className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
-                <h3 className="mt-5 text-xl font-bold">{m.position}</h3>
-                <p className="mt-1 text-lg">
-                  {m.name}
-                  {m.email && (
-                    <>
-                      {" | "}
-                      <a href={`mailto:${m.email}`} className="link-underline">
-                        {m.email}
-                      </a>
-                    </>
-                  )}
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                  {m.position}
                 </p>
-                {m.bio && <p className="mt-1 text-lg italic leading-snug">{m.bio}</p>}
+                <h3 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
+                {m.bio && (
+                  <p className="mt-2 whitespace-pre-line text-base leading-snug">{m.bio}</p>
+                )}
+                {m.email && (
+                  <a
+                    href={`mailto:${m.email}`}
+                    className="link-underline mt-3 inline-flex items-center gap-2 text-sm"
+                  >
+                    <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                    {m.email}
+                  </a>
+                )}
               </article>
             ))
           )}
@@ -73,15 +79,19 @@ export default function EBoard() {
           />
         </div>
         <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
-          <h2 className="max-w-[16ch] text-4xl font-bold leading-tight tracking-tight lg:text-5xl">
+          <h2 className="heading-tight max-w-[16ch] text-4xl lg:text-5xl">
             Coffee chat our e-board to learn how <span className="italic">you</span> can get
             involved
           </h2>
           <div className="mt-8">
-            <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>COFFEE CHAT FORM</OutlineButton>
+            <OutlineButton href={copy.getInvolvedCoffeeChatUrl}>
+              {copy.getInvolvedCoffeeChatButton}
+            </OutlineButton>
           </div>
         </div>
       </section>
+
+      <NewsletterBand />
     </div>
   );
 }

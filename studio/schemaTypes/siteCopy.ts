@@ -36,6 +36,17 @@ function names(name: string, title: string, description: string, group: string) 
   });
 }
 
+// Fields for sections taken off the site (Nov 2026). Hidden rather than removed so saved text
+// stays in the dataset without "unknown field" warnings, and can come back by deleting this.
+const RETIRED = new Set([
+  "homeAboutTitle",
+  "homeAboutBody",
+  "homeMissionTitle",
+  "homeMissionBody",
+  "getInvolvedJoinCoffeeChatButton",
+  "workIntro",
+]);
+
 // Get Involved fields start empty, so show the bundled text (src/lib/default-copy.ts) as a
 // placeholder. Text boxes get enough rows to show all of it.
 function showDefault<T extends { name: string; type: string; description?: string; rows?: number }>(
@@ -53,18 +64,7 @@ function showDefault<T extends { name: string; type: string; description?: strin
   };
 }
 
-export const siteCopy = defineType({
-  name: "siteCopy",
-  title: "Site Text",
-  type: "document",
-  icon: DocumentTextIcon,
-  groups: [
-    { name: "home", title: "Home", default: true },
-    { name: "about", title: "About" },
-    { name: "work", title: "Our Work" },
-    { name: "getInvolved", title: "Get Involved" },
-  ],
-  fields: [
+const fields = [
     line(
       "homeHeading",
       "Headline",
@@ -100,10 +100,19 @@ export const siteCopy = defineType({
     ),
     paragraph(
       "homeSubstack",
-      "Substack blurb",
-      'Under "Stay in the loop. Subscribe to our Substack".',
+      "Newsletter blurb",
+      'Under "Stay in the loop" at the bottom of the home page, above the subscribe button.',
       "home",
     ),
+    defineField({
+      name: "instagramFeedId",
+      title: "Instagram feed ID",
+      type: "string",
+      description:
+        "Feed ID from behold.so for the live @allswellmag grid on the home page (the part after feeds.behold.so/). New posts appear on their own. Leave empty to use the feed built into the site.",
+      group: "home",
+      validation: (rule) => rule.regex(/^[A-Za-z0-9]+$/, { name: "feed ID (letters and numbers)" }),
+    }),
 
     line("aboutHeading", "About: title", "Left column under the top photo.", "about"),
     paragraphs("aboutBody", "About: opening", "Paragraphs before the bold line.", "about"),
@@ -120,6 +129,36 @@ export const siteCopy = defineType({
     ),
     names("workRecognizedBy", "Recognized by", "Publications and honors.", "work"),
     names("workBrands", "Brands", "Brands the interviewees work with.", "work"),
+    defineField({
+      name: "brandLogos",
+      title: "Logos",
+      type: "array",
+      description:
+        'Logos for the publications and brands above, shown on the home and interviews pages. The name must match the list above (e.g. "Tarte Cosmetics"). Use a transparent PNG or SVG. A name without a logo shows as text.',
+      group: "work",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "brandLogo",
+          fields: [
+            defineField({
+              name: "name",
+              title: "Name",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "logo",
+              title: "Logo",
+              type: "image",
+              options: { accept: "image/svg+xml,image/png,image/webp" },
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: "name", media: "logo" } },
+        }),
+      ],
+    }),
     paragraph("workSubstack", "Substack line", "The line above the two topics.", "work"),
     defineField({
       name: "workFocus",
@@ -166,15 +205,15 @@ export const siteCopy = defineType({
       line(
         "getInvolvedCoffeeChatButton",
         "Top button: coffee chat",
-        "Label of the first button under the subheading.",
+        "Label of the coffee chat buttons on this page and the E-Board page.",
         "getInvolved",
       ),
     ),
     showDefault(
       line(
-        "getInvolvedSubstackButton",
-        "Top button: Substack",
-        "Label of the second button under the subheading.",
+        "getInvolvedInterestFormButton",
+        "Top button: interest form",
+        "Label of the interest form buttons, e.g. SUBMIT INTEREST FORM.",
         "getInvolved",
       ),
     ),
@@ -182,7 +221,7 @@ export const siteCopy = defineType({
       line(
         "getInvolvedWriteTitle",
         "Write with us: title",
-        "Left block in the gray band.",
+        "First card under Ways to get involved.",
         "getInvolved",
       ),
     ),
@@ -198,7 +237,7 @@ export const siteCopy = defineType({
       line(
         "getInvolvedEventsTitle",
         "Events: title",
-        "Right block in the gray band.",
+        "Second card under Ways to get involved.",
         "getInvolved",
       ),
     ),
@@ -206,6 +245,22 @@ export const siteCopy = defineType({
       paragraph(
         "getInvolvedEventsBody",
         "Events: text",
+        "Leave a blank line between paragraphs.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      line(
+        "getInvolvedChatTitle",
+        "Coffee chat: title",
+        "Third card under Ways to get involved.",
+        "getInvolved",
+      ),
+    ),
+    showDefault(
+      paragraph(
+        "getInvolvedChatBody",
+        "Coffee chat: text",
         "Leave a blank line between paragraphs.",
         "getInvolved",
       ),
@@ -250,7 +305,7 @@ export const siteCopy = defineType({
         name: "getInvolvedInterestFormUrl",
         title: "Interest form link",
         type: "string",
-        description: "Full link to the Google Form. Not shown on the site yet.",
+        description: "Full link to the Google Form behind the interest form button.",
         group: "getInvolved",
         validation: (rule) =>
           rule.regex(/^https:\/\/\S+$/, { name: "link starting with https://" }),
@@ -267,6 +322,19 @@ export const siteCopy = defineType({
           rule.regex(/^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$/, { name: "email address" }),
       }),
     ),
+];
+
+export const siteCopy = defineType({
+  name: "siteCopy",
+  title: "Site Text",
+  type: "document",
+  icon: DocumentTextIcon,
+  groups: [
+    { name: "home", title: "Home", default: true },
+    { name: "about", title: "About" },
+    { name: "work", title: "Our Work" },
+    { name: "getInvolved", title: "Get Involved" },
   ],
+  fields: fields.map((field) => (RETIRED.has(field.name) ? { ...field, hidden: true } : field)),
   preview: { prepare: () => ({ title: "Site Text" }) },
 });

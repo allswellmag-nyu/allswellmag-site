@@ -10,6 +10,9 @@ export type FeedItem = {
   title: string;
   subtitle: string | null;
   author: string | null;
+  // Plain text for site search beyond the title: the cover description. Search adds each post's
+  // full text separately (useInterviewText).
+  searchText: string | null;
   url: string | null;
   publishedAt: string | null; // a Sanity date ("2026-03-11") or a Substack UTC timestamp
   cover: FeedCover | null;
@@ -18,7 +21,7 @@ export type FeedItem = {
 export type FeedCover = { alt: string } & ({ sanity: SanityImageObject } | { src: string });
 
 // Substack links can differ in "www.", a trailing slash or tracking parameters.
-function urlKey(url: string | null | undefined) {
+export function urlKey(url: string | null | undefined) {
   if (!url) return null;
   try {
     const { hostname, pathname } = new URL(url);
@@ -52,6 +55,7 @@ export function fromSanity(doc: Interview): FeedItem {
     title: doc.title,
     subtitle: null,
     author: doc.author ?? null,
+    searchText: doc.cover?.alt ?? null,
     url: doc.url ?? null,
     publishedAt: doc.publishedAt ?? null,
     cover: doc.cover?.asset ? { sanity: doc.cover, alt: doc.cover.alt ?? "" } : null,
@@ -78,6 +82,7 @@ export function mergeInterviews(docs: Interview[], posts: SubstackPost[]): FeedI
       title: post.title,
       subtitle: post.subtitle,
       author: post.author,
+      searchText: [alts.get(urlKey(post.url)), post.text].filter(Boolean).join(" ") || null,
       url: post.url,
       publishedAt: post.publishedAt,
       cover: post.coverImageUrl
@@ -94,10 +99,10 @@ export function mergeInterviews(docs: Interview[], posts: SubstackPost[]): FeedI
 // Props for an <img> of a Substack cover. Substack's image CDN resizes it, like Sanity's does.
 export function substackImg(src: string, sizes: string) {
   const url = (w: number) =>
-    `https://substackcdn.com/image/fetch/w_${w},c_limit,f_auto,q_auto:good,fl_progressive:steep/${encodeURIComponent(src)}`;
+    `https://substackcdn.com/image/fetch/w_${w},c_limit,f_auto,q_auto:best,fl_progressive:steep/${encodeURIComponent(src)}`;
   return {
     src: url(800),
-    srcSet: [400, 800, 1200].map((w) => `${url(w)} ${w}w`).join(", "),
+    srcSet: [400, 800, 1200, 1600].map((w) => `${url(w)} ${w}w`).join(", "),
     sizes,
   };
 }
@@ -143,4 +148,40 @@ export function useInterviews() {
   if (posts === undefined || sanity.loading) return { data: undefined, error: false };
   if (sanity.error && !posts) return { data: undefined, error: true };
   return { data: mergeInterviews(sanity.data ?? [], posts ?? []), error: false };
+}
+
+// Every Substack post's full text, keyed by urlKey, for site search. Requested only when search
+// opens; empty while loading or if it fails (search then covers titles, subtitles and bylines).
+let textRequest: Promise<Map<string, string>> | undefined;
+
+function loadInterviewText() {
+  textRequest ??= fetch("/api/interviews?text=1", { signal: AbortSignal.timeout(20000) })
+    .then((res) => {
+      if (!res.ok) throw new Error(`/api/interviews?text=1 answered ${res.status}`);
+      return res.json() as Promise<InterviewsResponse>;
+    })
+    .then(
+      ({ posts }) =>
+        new Map(posts.flatMap((post) => (post.text ? [[urlKey(post.url) ?? "", post.text]] : []))),
+    )
+    .catch((err) => {
+      console.warn("Interview text unavailable; search covers titles only.", err);
+      textRequest = undefined; // try again next time search opens
+      return new Map<string, string>();
+    });
+  return textRequest;
+}
+
+export function useInterviewText() {
+  const [texts, setTexts] = useState<Map<string, string>>(() => new Map());
+  useEffect(() => {
+    let cancelled = false;
+    void loadInterviewText().then((result) => {
+      if (!cancelled) setTexts(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return texts;
 }

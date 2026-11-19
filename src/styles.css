@@ -9,8 +9,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  /* The All's Well wordmark is an image (public/logo.svg, components/wordmark.tsx). */
+  --font-display: Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,21 +46,22 @@
   --popover-foreground: oklch(0.13 0 0);
   --primary: oklch(0.13 0 0);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.01 250);
+  --secondary: oklch(0.965 0.014 225);
   --secondary-foreground: oklch(0.13 0 0);
-  --muted: oklch(0.96 0.01 250);
-  --muted-foreground: oklch(0.45 0.01 250);
-  --accent: oklch(0.96 0.01 250);
+  --muted: oklch(0.965 0.014 225);
+  --muted-foreground: oklch(0.45 0.015 225);
+  --accent: oklch(0.965 0.014 225);
   --accent-foreground: oklch(0.13 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.92 0.02 240);
-  --input: oklch(0.92 0.02 240);
-  --ring: oklch(0.8 0.06 230);
-  /* All's Well brand */
-  --brand: oklch(0.83 0.076 225);
-  --brand-soft: oklch(0.96 0.025 240);
-  --section: oklch(0.966 0.017 250);
+  --border: oklch(0.92 0.022 225);
+  --input: oklch(0.92 0.022 225);
+  --ring: oklch(0.8 0.06 225);
+  /* All's Well brand: sky blue (#87ceeb) and light tints of it. Keep every blue on hue 225;
+     hues around 240-250 read as lavender. */
+  --brand: #87ceeb;
+  --brand-soft: oklch(0.95 0.028 225); /* ≈ #def2fa */
+  --section: oklch(0.961 0.017 225); /* ≈ #e7f5fb */
 }
 
 @layer base {
@@ -81,18 +83,43 @@
   }
 }
 
+/* Type, matched to the Canva designs: capitalised headings are extra bold and set tight
+   (letter spacing -39 → -0.039em, line spacing 1.03); sentence-case headings are regular weight
+   and tighter still (-91 → -0.091em). All other text keeps standard spacing. */
 @utility heading-xl {
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
 }
 
 @utility heading-lg {
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(1.75rem, 3vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
+}
+
+@utility display-caps {
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
+}
+
+/* Sentence-case headings: regular weight, set tight. */
+@utility heading-tight {
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.091em;
+  word-spacing: 0.06em;
+}
+
+/* Large sentences that aren't headings (home intro, About pull quote): regular weight, standard
+   letter spacing, like the body text. */
+@utility statement {
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: normal;
 }
 
 /* ---------------------------------------------------------------------------
@@ -102,9 +129,9 @@
 :root {
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   /* Shadows tinted toward the brand blue instead of pure black. */
-  --shadow-soft: 0 1px 2px oklch(0.45 0.05 240 / 0.06), 0 8px 24px -8px oklch(0.45 0.05 240 / 0.18);
+  --shadow-soft: 0 1px 2px oklch(0.45 0.05 225 / 0.06), 0 8px 24px -8px oklch(0.45 0.05 225 / 0.18);
   --shadow-lift:
-    0 2px 4px oklch(0.45 0.05 240 / 0.08), 0 22px 44px -16px oklch(0.45 0.06 240 / 0.32);
+    0 2px 4px oklch(0.45 0.05 225 / 0.08), 0 22px 44px -16px oklch(0.45 0.06 225 / 0.32);
 }
 
 @layer base {
@@ -179,7 +206,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to top, oklch(0.25 0.04 240 / 0.35), transparent 55%);
+    background: linear-gradient(to top, oklch(0.25 0.04 225 / 0.35), transparent 55%);
     opacity: 0;
     transition: opacity 0.6s var(--ease-out-expo);
   }
@@ -253,8 +280,8 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    oklch(0.2 0.03 240 / 0.55),
-    oklch(0.2 0.03 240 / 0.12) 50%,
+    oklch(0.2 0.03 225 / 0.55),
+    oklch(0.2 0.03 225 / 0.12) 50%,
     transparent
   );
 }

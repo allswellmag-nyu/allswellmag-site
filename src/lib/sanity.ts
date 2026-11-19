@@ -94,6 +94,19 @@ export function sanityCoverImg(image: PagePhoto, sizes: string) {
   };
 }
 
+// URL of a logo at `height` CSS pixels (2x for sharp screens). SVGs are served as uploaded,
+// since resizing would turn them into bitmaps.
+export function sanityLogoUrl(image: SanityImageObject, height: number) {
+  const ref = (image.asset as { _ref?: string } | undefined)?._ref ?? "";
+  if (ref.endsWith("-svg")) return builder.image(image).url();
+  return builder
+    .image(image)
+    .height(height * 2)
+    .fit("max")
+    .auto("format")
+    .url();
+}
+
 // The hotspot is stored relative to the uncropped original; re-measure it within the crop.
 function hotspotPosition({ hotspot, crop }: PagePhoto) {
   if (!hotspot) return "50% 50%";
