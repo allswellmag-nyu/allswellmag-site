@@ -89,7 +89,7 @@ export function BrandLogos({
                   className={img}
                 />
               ) : (
-                <span className="text-center font-display text-2xl italic leading-tight tracking-tight">
+                <span className="text-center text-lg font-bold uppercase leading-tight tracking-wide">
                   {name}
                 </span>
               )}
