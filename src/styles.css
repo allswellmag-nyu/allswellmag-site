@@ -73,6 +73,9 @@
      heights keeps the wordmark the same size. */
   .font-display {
     font-size-adjust: cap-height 0.71;
+    /* Bodoni Moda's display cut thins the hairlines to near nothing at logo sizes; a text cut
+       keeps them visible, closer to Bauer Bodoni. */
+    font-variation-settings: "opsz" 28;
   }
 
   body {
