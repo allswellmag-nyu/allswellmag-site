@@ -79,7 +79,7 @@ export default function EBoard() {
           />
         </div>
         <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
-          <h2 className="statement max-w-[16ch] text-4xl lg:text-5xl">
+          <h2 className="heading-tight max-w-[16ch] text-4xl lg:text-5xl">
             Coffee chat our e-board to learn how <span className="italic">you</span> can get
             involved
           </h2>
