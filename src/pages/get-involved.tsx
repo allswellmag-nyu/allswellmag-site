@@ -8,6 +8,7 @@ import { reveal } from "@/lib/reveal";
 import { useSiteCopy } from "@/lib/sanity";
 import { DEFAULT_COPY } from "@/lib/default-copy";
 import { splitParagraphs } from "@/lib/utils";
+import { Wordmark } from "@/components/wordmark";
 
 // One-line stand-ins left in the Studio ("Details coming soon.") leave the cards looking empty,
 // so short card text falls back to the fuller defaults.
@@ -116,8 +117,8 @@ export default function GetInvolved() {
           {...reveal()}
           className="mx-auto max-w-[1400px] rounded-3xl bg-brand-soft px-8 py-20 text-center lg:py-28"
         >
-          <p className="font-display text-6xl italic leading-none tracking-[-0.04em] text-brand lg:text-8xl">
-            All&apos;s Well
+          <p className="text-6xl leading-none lg:text-8xl">
+            <Wordmark />
           </p>
           <h2 className="heading-xl mt-6 uppercase">{copy.getInvolvedJoinHeading}</h2>
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">

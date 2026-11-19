@@ -6,6 +6,7 @@ import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type EBoardMember } from "@/lib/sanity";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
+import { Wordmark } from "@/components/wordmark";
 
 export default function EBoard() {
   const { data: members, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
@@ -20,11 +21,7 @@ export default function EBoard() {
       />
       <section className="mx-auto max-w-[1400px] px-8 pb-10 pt-16">
         <h1 className="text-center text-5xl font-bold uppercase tracking-tight lg:text-6xl">
-          Meet the{" "}
-          <span className="font-display italic capitalize tracking-[-0.05em] text-brand">
-            All&apos;s Well
-          </span>{" "}
-          E-Board
+          Meet the <Wordmark /> E-Board
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-balance text-center text-lg leading-snug">
           The students building All&apos;s Well. Reach out to any of us, or book a coffee chat

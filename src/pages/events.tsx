@@ -3,6 +3,7 @@ import { LINKS } from "@/lib/links";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
+import { Wordmark } from "@/components/wordmark";
 
 export default function Events() {
   return (
@@ -23,10 +24,7 @@ export default function Events() {
           {...reveal(1)}
           className="absolute bottom-10 left-0 w-full px-8 text-4xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:px-[5%] lg:text-6xl lg:bottom-[22%]"
         >
-          What is happening at{" "}
-          <span className="font-display italic capitalize tracking-[-0.05em] text-brand">
-            All&apos;s Well
-          </span>
+          What is happening at <Wordmark />
         </h1>
       </section>
 

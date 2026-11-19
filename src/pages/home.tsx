@@ -12,6 +12,7 @@ import { useInterviews } from "@/lib/interviews";
 import { BrandLogoWall } from "@/components/brand-logos";
 import { InstagramFeed } from "@/components/instagram-feed";
 import { NewsletterBand } from "@/components/newsletter-band";
+import { Wordmark } from "@/components/wordmark";
 
 function ArrowLink({ to, children }: { to: string; children: string }) {
   return (
@@ -55,13 +56,13 @@ export default function Home() {
           <div className="contents lg:block">
             <p
               {...reveal(0)}
-              className="mb-6 hidden text-center font-display text-7xl italic leading-none tracking-[-0.05em] text-brand lg:block xl:text-8xl"
+              className="mb-6 hidden text-center text-7xl leading-none lg:block xl:text-8xl"
             >
-              All&apos;s Well
+              <Wordmark />
             </p>
             <h1
               {...reveal(1)}
-              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-2xl lg:font-bold lg:leading-snug lg:tracking-[0.06em] lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
+              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-2xl lg:font-extrabold lg:leading-snug lg:tracking-[0.06em] lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
             >
               {copy.homeHeading}
             </h1>

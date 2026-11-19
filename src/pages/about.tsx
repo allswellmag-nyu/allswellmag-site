@@ -5,6 +5,7 @@ import { PagePhoto } from "@/components/page-photo";
 import { NewsletterBand } from "@/components/newsletter-band";
 import { reveal } from "@/lib/reveal";
 import { useSiteCopy } from "@/lib/sanity";
+import { Wordmark } from "@/components/wordmark";
 
 // Figures quoted in the About text, pulled out so they read at a glance.
 const STATS = [
@@ -53,10 +54,7 @@ export default function About() {
           {...reveal(1)}
           className="absolute bottom-10 left-0 w-full px-8 text-center text-5xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:text-7xl lg:bottom-[20%]"
         >
-          Welcome to{" "}
-          <span className="font-display italic capitalize tracking-[-0.05em] text-brand">
-            All&apos;s Well
-          </span>
+          Welcome to <Wordmark />
         </h1>
       </section>
 
