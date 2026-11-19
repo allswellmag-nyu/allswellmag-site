@@ -3,6 +3,7 @@ import { LINKS, external, mailto } from "@/lib/links";
 import { useSiteCopy } from "@/lib/sanity";
 import { Link, NavLink, useLocation } from "react-router";
 import { Instagram, Mail, Menu, X } from "lucide-react";
+import { Wordmark } from "@/components/wordmark";
 
 const nav = [
   { label: "ABOUT", to: "/about" },
@@ -27,9 +28,9 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-8 sm:py-5">
         <Link
           to="/"
-          className={`font-display text-3xl italic leading-none tracking-[-0.05em] text-brand transition-opacity duration-300 hover:opacity-75 sm:text-4xl${onHome ? " lg:invisible" : ""}`}
+          className={`text-3xl leading-none transition-opacity duration-300 hover:opacity-75 sm:text-4xl${onHome ? " lg:invisible" : ""}`}
         >
-          All&apos;s Well
+          <Wordmark />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">

@@ -2,6 +2,7 @@ import { LINKS, external, mailto } from "@/lib/links";
 import { useSiteCopy } from "@/lib/sanity";
 import { Link } from "react-router";
 import { Instagram, Mail } from "lucide-react";
+import { Wordmark } from "@/components/wordmark";
 
 const explore = [
   { label: "About", to: "/about" },
@@ -24,9 +25,9 @@ export function SiteFooter() {
         <div>
           <Link
             to="/"
-            className="font-display text-5xl italic leading-none tracking-[-0.05em] text-brand transition-opacity duration-300 hover:opacity-75"
+            className="inline-block text-5xl leading-none transition-opacity duration-300 hover:opacity-75"
           >
-            All&apos;s Well
+            <Wordmark />
           </Link>
           <p className="mt-4 max-w-xs text-base leading-snug">{copy.homeSubheading}</p>
           <div className="mt-6 flex items-center gap-4">

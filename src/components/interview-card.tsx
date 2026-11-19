@@ -2,6 +2,7 @@ import { LINKS, external } from "@/lib/links";
 import { formatInterviewDate, substackImg, type FeedCover, type FeedItem } from "@/lib/interviews";
 import { sanityImg } from "@/lib/sanity";
 import { cn } from "@/lib/utils";
+import { Wordmark } from "@/components/wordmark";
 
 // The Substack cover shape (1200×630). Covers have the interviewee's name and title baked in,
 // so they're always shown whole at this ratio rather than cropped to suit a layout.
@@ -37,8 +38,8 @@ export function InterviewCard({
               aria-hidden="true"
               className={`${COVER_FRAME} flex items-center justify-center bg-brand-soft`}
             >
-              <span className="font-display text-5xl italic tracking-[-0.05em] text-brand">
-                All&rsquo;s Well
+              <span className="text-5xl">
+                <Wordmark />
               </span>
             </div>
           )}
