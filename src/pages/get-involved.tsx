@@ -129,6 +129,9 @@ export default function GetInvolved() {
               {copy.getInvolvedInterestFormButton}
             </PillButton>
           </div>
+          <div className="mt-4 flex justify-center">
+            <PillButton href={LINKS.generalInterest}>GENERAL INTEREST</PillButton>
+          </div>
           <p className="mt-12 text-lg">
             {copy.getInvolvedEmailPrompt}{" "}
             <a href={mailto(copy.contactEmail)} className="link-underline font-bold">

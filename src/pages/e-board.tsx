@@ -8,8 +8,43 @@ import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type EBoardMember } fr
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { Wordmark } from "@/components/wordmark";
 
+// Headshots bundled in public/photos, matched by first name. They take the place of the photo in
+// the Studio; delete a file here to show the Studio photo again.
+const HEADSHOTS = new Set([
+  "adriana",
+  "allyson",
+  "barbara",
+  "elise",
+  "ella",
+  "emily",
+  "eva",
+  "isabelle",
+  "jessica",
+  "maura",
+  "olivia",
+  "phillip",
+  "sophia",
+]);
+
+// No longer on the board. Better: switch them off in the Studio (Active), then remove them here.
+const HIDDEN = new Set(["kythe", "angie"]);
+
+const firstName = (name: string) =>
+  (name.trim().split(/\s+/)[0] ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+function headshot(m: EBoardMember) {
+  const first = firstName(m.name);
+  return HEADSHOTS.has(first)
+    ? { src: `/photos/${first}.jpg`, width: 800, height: 800 }
+    : sanityImg(m.photo, 4 / 5);
+}
+
 export default function EBoard() {
-  const { data: members, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
+  const { data: allMembers, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
+  const members = allMembers?.filter((m) => !HIDDEN.has(firstName(m.name)));
   const copy = useSiteCopy();
 
   return (
@@ -24,8 +59,7 @@ export default function EBoard() {
           Meet the <Wordmark /> E-Board
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-balance text-center text-lg leading-snug">
-          The students building All&apos;s Well. Reach out to any of us, or book a coffee chat
-          below.
+          The students building All&apos;s Well.
         </p>
 
         <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +76,7 @@ export default function EBoard() {
                   <img
                     decoding="async"
                     loading="lazy"
-                    {...sanityImg(m.photo, 4 / 5)}
+                    {...headshot(m)}
                     alt={m.photo.alt ?? m.name}
                     className="aspect-[4/5] w-full object-cover"
                   />

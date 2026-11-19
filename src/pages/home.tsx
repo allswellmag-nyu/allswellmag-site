@@ -62,7 +62,7 @@ export default function Home() {
             </p>
             <h1
               {...reveal(1)}
-              className="heading-xl z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[16ch] self-end uppercase text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-2xl lg:font-extrabold lg:leading-snug lg:tracking-[0.06em] lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
+              className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[22ch] self-end text-2xl font-extrabold uppercase leading-snug tracking-[0.06em] text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
             >
               {copy.homeHeading}
             </h1>
