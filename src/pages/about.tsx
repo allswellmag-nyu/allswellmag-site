@@ -89,7 +89,7 @@ export default function About() {
           {STATS.map((stat, i) => (
             <div key={stat.label} {...reveal(i)}>
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="text-5xl font-bold leading-none tracking-tight text-brand lg:text-6xl">
+              <dd className="text-5xl font-normal leading-none tracking-tight text-brand lg:text-6xl">
                 {stat.value}
               </dd>
               <dd className="mt-3 text-sm font-bold uppercase tracking-wide">{stat.label}</dd>
