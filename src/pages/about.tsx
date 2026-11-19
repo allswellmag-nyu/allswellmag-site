@@ -74,7 +74,7 @@ export default function About() {
           {copy.aboutBody.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
-          <p className="border-l-2 border-brand py-2 pl-6 font-display text-3xl italic leading-snug tracking-tight lg:text-4xl">
+          <p className="border-l-2 border-brand py-2 pl-6 text-2xl font-semibold leading-snug tracking-tight lg:text-3xl">
             {copy.aboutHighlight}
           </p>
           {copy.aboutClosing.map((para, i) => (
@@ -89,7 +89,7 @@ export default function About() {
           {STATS.map((stat, i) => (
             <div key={stat.label} {...reveal(i)}>
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display text-5xl italic leading-none tracking-tight text-brand lg:text-6xl">
+              <dd className="text-5xl font-bold leading-none tracking-tight text-brand lg:text-6xl">
                 {stat.value}
               </dd>
               <dd className="mt-3 text-sm font-bold uppercase tracking-wide">{stat.label}</dd>

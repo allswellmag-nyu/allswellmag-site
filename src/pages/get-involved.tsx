@@ -92,7 +92,9 @@ export default function GetInvolved() {
               {...reveal(i)}
               className="flex flex-col rounded-2xl bg-section p-8 shadow-[var(--shadow-soft)] lg:p-10"
             >
-              <span className="font-display text-5xl italic leading-none text-brand">0{i + 1}</span>
+              <span className="text-5xl font-bold leading-none tracking-tight text-brand">
+                0{i + 1}
+              </span>
               <h3 className="mt-6 text-2xl font-bold uppercase leading-tight tracking-tight">
                 {title}
               </h3>
