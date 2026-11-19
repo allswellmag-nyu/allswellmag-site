@@ -4,8 +4,8 @@
 // Sources, in order: Substack's archive API (unofficial, but it has every byline and the
 // subtitle), then the RSS feed (official, but only the first byline and no subtitle). If both
 // fail, the response is an empty list and the site shows the Sanity interviews alone.
-// Vercel's CDN caches the response, so Substack sees a request every few minutes at most, and a new post shows on the site within
-// about five minutes of publishing.
+// Vercel's CDN caches the response, so Substack sees a request every few minutes at most, and a
+// new post shows on the site within about five minutes of publishing.
 //
 // GET /api/interviews?text=1 adds each post's full text, for site search. It's a separate request
 // (made when someone opens search) so pages that only show cards don't download every article.
