@@ -13,8 +13,8 @@ const isFiller = (name: string) => /^(and|&)\s+(more|others)\.?$/i.test(name.tri
 // visual weight. A logo uploaded in the Studio (Site Text → Our Work → Logos) replaces the one here.
 const BUNDLED: Record<string, { src: string; h: number }> = {
   "vogue business": { src: "/logos/vogue-business.svg", h: 52 },
-  "forbes 30 under 30": { src: "/logos/forbes.svg", h: 38 },
-  forbes: { src: "/logos/forbes.svg", h: 38 },
+  "forbes 30 under 30": { src: "/logos/forbes-30-under-30.png", h: 84 },
+  forbes: { src: "/logos/forbes-30-under-30.png", h: 84 },
   time: { src: "/logos/time.svg", h: 38 },
   "the wall street journal": { src: "/logos/wsj.svg", h: 22 },
   cosmopolitan: { src: "/logos/cosmopolitan.svg", h: 32 },

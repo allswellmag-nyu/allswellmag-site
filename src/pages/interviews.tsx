@@ -19,26 +19,25 @@ export default function Interviews() {
         description="Read all of our beauty and wellness interviews on the All's Well Substack."
         ogDescription="Read all of our interviews on the All's Well Substack."
       />
-      {/* Title and button float over a wide banner from lg. On phones the photo fills the
-          screen with the title on it, and the button sits just below. */}
-      <section className="relative grid">
-        <div className="relative col-start-1 row-start-1 overflow-hidden">
+      {/* Title and button float over a wide banner from lg. On narrower screens the banner keeps
+          its wide shape (the photo is too small to fill a phone) and the title sits below it. */}
+      <section className="relative">
+        <div className="relative overflow-hidden">
           <PagePhoto
             slot="interviewsHero"
             sizes="100vw"
-            className="hero-settle w-full max-lg:hero-fill lg:h-[380px]"
+            className="hero-settle h-60 w-full sm:h-72 lg:h-[380px]"
           />
-          <div className="hero-scrim lg:hidden" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/25 to-transparent max-lg:hidden" />
         </div>
-        <div className="contents lg:absolute lg:inset-0 lg:flex lg:flex-col lg:items-start lg:justify-center lg:gap-8 lg:px-[6%]">
+        <div className="flex flex-col items-center px-8 pb-14 pt-10 text-center lg:absolute lg:inset-0 lg:items-start lg:justify-center lg:gap-8 lg:px-[6%] lg:pb-0 lg:pt-0 lg:text-left">
           <h1
             {...reveal(1)}
-            className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[14ch] self-end text-4xl font-bold uppercase leading-[1.05] tracking-tight text-white drop-shadow-md lg:m-0 lg:self-auto lg:text-5xl lg:text-foreground lg:drop-shadow-none"
+            className="max-w-[16ch] text-4xl display-caps uppercase lg:max-w-[14ch] lg:text-5xl"
           >
             Read all our interviews on Substack
           </h1>
-          <div {...reveal(2)} className="mx-8 mt-10 shrink-0 justify-self-center lg:m-0">
+          <div {...reveal(2)} className="mt-8 shrink-0 lg:mt-0">
             <OutlineButton href={LINKS.substack}>SUBSTACK</OutlineButton>
           </div>
         </div>

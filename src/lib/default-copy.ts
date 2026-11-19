@@ -2,7 +2,7 @@
 // reached), and for any field an editor leaves empty. Field names must match
 // studio/schemaTypes/siteCopy.ts. Keep this file free of imports: the seed script reads it too.
 export const DEFAULT_COPY = {
-  homeHeading: "NYU's beauty & wellness media and networking organization",
+  homeHeading: "The beauty & wellness media and networking organization at NYU",
   homeSubheading: "The first organization at NYU dedicated to the beauty and wellness industries.",
   homeIntroLead:
     "The beauty and wellness industries are worth trillions combined. Countless students want to build careers within them. The access most students have? Almost none.",

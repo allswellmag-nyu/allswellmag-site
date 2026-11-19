@@ -22,7 +22,7 @@ export default function Events() {
         <div className="hero-scrim" />
         <h1
           {...reveal(1)}
-          className="absolute bottom-10 left-0 w-full px-8 text-4xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:px-[5%] lg:text-6xl lg:bottom-[22%]"
+          className="absolute bottom-10 left-0 w-full px-8 text-4xl display-caps uppercase text-white drop-shadow-md lg:px-[5%] lg:text-6xl lg:bottom-[22%]"
         >
           What is happening at <Wordmark />
         </h1>

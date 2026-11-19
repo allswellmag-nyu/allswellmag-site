@@ -31,6 +31,10 @@ function ArrowLink({ to, children }: { to: string; children: string }) {
 
 // Home, top to bottom: hero, who we are, who we've interviewed, latest interviews, Instagram,
 // newsletter.
+// Set here rather than in the Studio so the new wording shows before the Site Text headline
+// field is updated (Studio → Site Text → Home → Headline).
+const HEADING = "The beauty & wellness media and networking organization at NYU";
+
 export default function Home() {
   const { data: interviews, error } = useInterviews();
   const latest = interviews?.slice(0, 3);
@@ -62,9 +66,9 @@ export default function Home() {
             </p>
             <h1
               {...reveal(1)}
-              className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[22ch] self-end text-2xl font-extrabold uppercase leading-snug tracking-[0.06em] text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[26ch] lg:self-auto lg:text-foreground lg:drop-shadow-none xl:text-[1.75rem]"
+              className="z-10 col-start-1 row-start-1 mx-8 mb-10 max-w-[22ch] self-end display-caps text-3xl uppercase text-white drop-shadow-md lg:mx-auto lg:my-0 lg:max-w-[20ch] lg:self-auto lg:text-foreground lg:drop-shadow-none xl:text-[2.75rem]"
             >
-              {copy.homeHeading}
+              {HEADING}
             </h1>
             <div aria-hidden="true" className="mx-auto mt-8 hidden h-px w-16 bg-brand lg:block" />
           </div>
@@ -90,16 +94,12 @@ export default function Home() {
 
       {/* Who we are: the closing question sets up a short answer on its own line. */}
       <section {...reveal()} className="mx-auto max-w-[1000px] px-8 py-16 text-center lg:py-24">
-        <p className="text-balance text-2xl font-medium leading-snug tracking-tight sm:text-3xl lg:text-4xl">
-          {lead}
-        </p>
+        <p className="statement text-balance text-2xl sm:text-3xl lg:text-4xl">{lead}</p>
         {punch && (
-          <p className="mt-4 text-2xl font-semibold tracking-tight text-brand sm:text-3xl lg:text-4xl">
-            {punch}
-          </p>
+          <p className="statement mt-4 text-2xl text-brand sm:text-3xl lg:text-4xl">{punch}</p>
         )}
         <div className="mx-auto mt-10 h-px w-16 bg-brand" />
-        <p className="mx-auto mt-10 max-w-3xl text-balance text-xl font-medium leading-relaxed lg:text-[1.375rem]">
+        <p className="mx-auto mt-10 max-w-3xl text-balance text-xl leading-snug">
           {copy.homeIntroBody}
         </p>
         <div className="mt-10">

@@ -4,47 +4,13 @@ import { NewsletterBand } from "@/components/newsletter-band";
 import { PageMeta } from "@/components/page-meta";
 import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
-import { QUERIES, sanityImg, useSanityQuery, useSiteCopy, type EBoardMember } from "@/lib/sanity";
+import { useSiteCopy } from "@/lib/sanity";
+import { headshot, useLeadership } from "@/lib/leadership";
 import { CardSkeletons, EmptyNote } from "@/components/content-state";
 import { Wordmark } from "@/components/wordmark";
 
-// Headshots bundled in public/photos, matched by first name. They take the place of the photo in
-// the Studio; delete a file here to show the Studio photo again.
-const HEADSHOTS = new Set([
-  "adriana",
-  "allyson",
-  "barbara",
-  "elise",
-  "ella",
-  "emily",
-  "eva",
-  "isabelle",
-  "jessica",
-  "maura",
-  "olivia",
-  "phillip",
-  "sophia",
-]);
-
-// No longer on the board. Better: switch them off in the Studio (Active), then remove them here.
-const HIDDEN = new Set(["kythe", "angie"]);
-
-const firstName = (name: string) =>
-  (name.trim().split(/\s+/)[0] ?? "")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-
-function headshot(m: EBoardMember) {
-  const first = firstName(m.name);
-  return HEADSHOTS.has(first)
-    ? { src: `/photos/${first}.jpg`, width: 800, height: 800 }
-    : sanityImg(m.photo, 4 / 5);
-}
-
 export default function EBoard() {
-  const { data: allMembers, error } = useSanityQuery<EBoardMember[]>(QUERIES.eboard);
-  const members = allMembers?.filter((m) => !HIDDEN.has(firstName(m.name)));
+  const { data: members, error } = useLeadership();
   const copy = useSiteCopy();
 
   return (
@@ -55,7 +21,7 @@ export default function EBoard() {
         ogDescription="Meet the All's Well e-board."
       />
       <section className="mx-auto max-w-[1400px] px-8 pb-10 pt-16">
-        <h1 className="text-center text-5xl font-bold uppercase tracking-tight lg:text-6xl">
+        <h1 className="text-center text-5xl display-caps uppercase lg:text-6xl">
           Meet the <Wordmark /> E-Board
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-balance text-center text-lg leading-snug">
@@ -113,7 +79,7 @@ export default function EBoard() {
           />
         </div>
         <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
-          <h2 className="max-w-[16ch] text-4xl font-bold leading-tight tracking-tight lg:text-5xl">
+          <h2 className="statement max-w-[16ch] text-4xl lg:text-5xl">
             Coffee chat our e-board to learn how <span className="italic">you</span> can get
             involved
           </h2>

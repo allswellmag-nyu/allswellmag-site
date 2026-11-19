@@ -83,18 +83,34 @@
   }
 }
 
+/* Type, matched to the Canva designs: capitalised headings are extra bold and set tight
+   (letter spacing -39 → -0.039em, line spacing 1.03); sentence-case statements are regular weight
+   and tighter still (-91 → -0.091em). */
 @utility heading-xl {
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
 }
 
 @utility heading-lg {
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(1.75rem, 3vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
+}
+
+@utility display-caps {
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.039em;
+}
+
+@utility statement {
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.091em;
+  word-spacing: 0.06em;
 }
 
 /* ---------------------------------------------------------------------------

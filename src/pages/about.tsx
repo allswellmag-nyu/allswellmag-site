@@ -52,7 +52,7 @@ export default function About() {
         <div className="hero-scrim" />
         <h1
           {...reveal(1)}
-          className="absolute bottom-10 left-0 w-full px-8 text-center text-5xl font-bold uppercase tracking-tight text-white drop-shadow-md lg:text-7xl lg:bottom-[20%]"
+          className="absolute bottom-10 left-0 w-full px-8 text-center text-5xl display-caps uppercase text-white drop-shadow-md lg:text-7xl lg:bottom-[20%]"
         >
           Welcome to <Wordmark />
         </h1>
@@ -64,15 +64,13 @@ export default function About() {
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Our story
           </p>
-          <h2 className="mt-4 text-4xl font-bold uppercase leading-[1.05] tracking-tight lg:text-5xl">
-            {copy.aboutHeading}
-          </h2>
+          <h2 className="mt-4 text-4xl display-caps uppercase lg:text-5xl">{copy.aboutHeading}</h2>
         </div>
-        <div {...reveal(1)} className="space-y-5 text-lg leading-relaxed lg:col-span-7">
+        <div {...reveal(1)} className="space-y-5 text-lg leading-snug lg:col-span-7">
           {copy.aboutBody.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
-          <p className="border-l-2 border-brand py-2 pl-6 text-2xl font-semibold leading-snug tracking-tight lg:text-3xl">
+          <p className="border-l-2 border-brand py-2 pl-6 statement text-3xl lg:text-4xl">
             {copy.aboutHighlight}
           </p>
           {copy.aboutClosing.map((para, i) => (
@@ -110,10 +108,10 @@ export default function About() {
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Our mission
           </p>
-          <h2 className="mt-4 text-4xl font-bold uppercase leading-[1.05] tracking-tight lg:text-5xl">
+          <h2 className="mt-4 text-4xl display-caps uppercase lg:text-5xl">
             {copy.missionHeading}
           </h2>
-          <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed">
+          <div className="mt-8 max-w-xl space-y-5 text-lg leading-snug">
             {copy.missionBody.map((para, i) => (
               <p key={i}>{para}</p>
             ))}

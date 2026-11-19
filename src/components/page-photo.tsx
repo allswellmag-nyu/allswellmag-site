@@ -28,7 +28,7 @@ const BUNDLED: Record<PagePhotoSlot, { src: string; alt: string; position: strin
   interviewsHero: {
     src: "/photos/interviews-hero.jpg",
     alt: "Woman wrapped in a white robe wearing under-eye patches",
-    position: "50% 40%",
+    position: "88% 40%",
   },
   eboardGroup: {
     src: "/images/eboard-group.jpg",
