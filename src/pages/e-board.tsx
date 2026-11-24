@@ -28,7 +28,8 @@ export default function EBoard() {
           The students building All&apos;s Well.
         </p>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Always three across: photos, gaps and text shrink together on narrow screens. */}
+        <div className="mx-auto mt-14 grid max-w-[60rem] grid-cols-3 gap-x-[6.25%] gap-y-[clamp(1.75rem,6vw,4rem)]">
           {error ? (
             <EmptyNote>The e-board couldn't load. Please refresh the page.</EmptyNote>
           ) : !members ? (
@@ -44,22 +45,26 @@ export default function EBoard() {
                     loading="lazy"
                     {...headshot(m)}
                     alt={m.photo.alt ?? m.name}
-                    className="aspect-[4/5] w-full object-cover"
+                    className="aspect-[3/4] w-full object-cover"
                   />
                 </div>
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                <p className="mt-[clamp(0.6rem,1.6vw,1.25rem)] text-[clamp(0.5rem,1.15vw,0.6875rem)] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                   {m.position}
                 </p>
-                <h3 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight">{m.name}</h3>
+                <h3 className="mt-1 text-[clamp(0.8125rem,2.3vw,1.375rem)] font-bold leading-tight tracking-tight">
+                  {m.name}
+                </h3>
                 {m.bio && (
-                  <p className="mt-2 whitespace-pre-line text-base leading-snug">{m.bio}</p>
+                  <p className="mt-2 whitespace-pre-line text-[clamp(0.6875rem,1.6vw,0.9375rem)] leading-snug">
+                    {m.bio}
+                  </p>
                 )}
                 {m.email && (
                   <a
                     href={`mailto:${m.email}`}
-                    className="link-underline mt-3 inline-flex items-center gap-2 text-sm"
+                    className="link-underline mt-3 inline-flex items-center gap-2 text-[clamp(0.625rem,1.4vw,0.875rem)] [overflow-wrap:anywhere]"
                   >
-                    <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                    <Mail className="size-[1.1em] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     {m.email}
                   </a>
                 )}

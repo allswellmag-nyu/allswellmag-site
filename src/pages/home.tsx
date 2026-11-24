@@ -103,7 +103,16 @@ export default function Home() {
           {copy.homeIntroBody}
         </p>
         <div className="mt-10">
-          <ArrowLink to="/about">LEARN MORE ABOUT US</ArrowLink>
+          <Link
+            to="/about"
+            className="group inline-flex items-center gap-3 whitespace-nowrap rounded-full border-2 border-brand bg-background px-6 py-2.5 btn-animated text-base font-bold tracking-tight text-foreground sm:px-8 sm:py-3 sm:text-xl"
+          >
+            LEARN MORE ABOUT US
+            <ArrowRight
+              className="size-5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 sm:size-6"
+              strokeWidth={1.5}
+            />
+          </Link>
         </div>
       </section>
 

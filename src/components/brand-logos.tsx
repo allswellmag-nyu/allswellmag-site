@@ -28,6 +28,14 @@ const BUNDLED: Record<string, { src: string; h: number }> = {
   "e.l.f. cosmetics": { src: "/logos/elf.png", h: 64 },
   "elle magazine": { src: "/logos/elle.svg", h: 38 },
   elle: { src: "/logos/elle.svg", h: 38 },
+  "m·a·c cosmetics": { src: "/logos/mac.png", h: 22 },
+  "mac cosmetics": { src: "/logos/mac.png", h: 22 },
+  naturium: { src: "/logos/naturium.png", h: 20 },
+  goop: { src: "/logos/goop.svg", h: 40 },
+  "tower 28 beauty": { src: "/logos/tower28.png", h: 26 },
+  "tower 28": { src: "/logos/tower28.png", h: 26 },
+  "tata harper skincare": { src: "/logos/tata-harper.png", h: 22 },
+  "tata harper": { src: "/logos/tata-harper.png", h: 22 },
 };
 
 // One logo per white tile, tiles in centered rows so a short last row still sits in the middle.
@@ -119,7 +127,7 @@ export function BrandLogoWall({
         compact={compact}
       />
       <BrandLogos
-        label="Our interviewees have worked with brands including"
+        label="Our interviewees have hailed from brands including"
         names={copy.workBrands}
         compact={compact}
       />
