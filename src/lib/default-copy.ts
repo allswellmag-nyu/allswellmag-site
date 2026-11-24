@@ -49,6 +49,11 @@ export const DEFAULT_COPY = {
     "Fazit Beauty",
     "e.l.f. Beauty",
     "ELLE Magazine",
+    "M·A·C Cosmetics",
+    "Naturium",
+    "goop",
+    "Tower 28 Beauty",
+    "Tata Harper Skincare",
     "and more",
   ],
   // Logos for the names above, uploaded in the Studio. A name without a logo shows as text.
