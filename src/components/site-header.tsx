@@ -40,7 +40,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `link-underline pb-0.5 text-sm tracking-wide text-foreground${isActive ? " bg-[length:100%_1px]! opacity-60" : ""}`
+                `link-underline pb-0.5 text-sm tracking-wide text-foreground${isActive ? " bg-[length:100%_1px]!" : ""}`
               }
             >
               {item.label}
