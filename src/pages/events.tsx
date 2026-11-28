@@ -5,12 +5,104 @@ import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { Wordmark } from "@/components/wordmark";
 
+const HOLIDAY_PARTY = {
+  rsvpUrl: "https://api.ami.app/c?share_token=0844cdbf70ea4215adc16b0ba5c4ad5d",
+  // The listing hides itself once the party is over (end of Dec 6 in New York) and the
+  // page falls back to "Events coming soon".
+  endsAt: new Date("2026-12-07T05:00:00Z"),
+};
+
+const DETAILS = [
+  { label: "When", value: "Sunday, December 6th" },
+  { label: "Time", value: "3pm" },
+  { label: "Where", value: "401 Broadway, Suite 1912" },
+];
+
+function HolidayParty() {
+  return (
+    <section className="grid grid-cols-1 lg:grid-cols-2">
+      <div className="bg-section flex items-center justify-center px-8 py-12 lg:py-16">
+        <img
+          src="/images/holiday-party-2026.jpg"
+          alt="Invitation to the All's Well Holiday Party: December 6th, 3pm, 401 Broadway. RSVP required. The more the merrier."
+          width={915}
+          height={1280}
+          className="w-full max-w-[460px] shadow-lg"
+        />
+      </div>
+      <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+          Upcoming event
+        </p>
+        <h2 className="mt-4 text-4xl display-caps uppercase lg:text-5xl">
+          All&apos;s Well Holiday Party
+        </h2>
+        <p className="mt-2 text-sm font-bold uppercase tracking-wide text-muted-foreground">
+          Powered by Ami
+        </p>
+
+        <dl className="mt-8 space-y-3 text-lg">
+          {DETAILS.map((d) => (
+            <div key={d.label} className="flex gap-3">
+              <dt className="w-20 shrink-0 font-bold uppercase tracking-wide">{d.label}</dt>
+              <dd>{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-8 max-w-xl space-y-5 text-lg leading-snug">
+          <p>
+            We will be providing snacks, drinks and dessert. The more the merrier, so feel free to
+            bring friends and share with anyone who will bring the holiday spirit! We will also have
+            products available as gifts, including a special surprise from Tarte Cosmetics.
+          </p>
+          <p>
+            <span className="font-bold">White Elephant gift exchange (optional):</span> a $5 small,
+            cute and funny exchange. To participate, just bring a wrapped $5 gift and we&apos;ll
+            take care of the rest!
+          </p>
+          <p>
+            <span className="font-bold">RSVP required.</span> The event is powered by Ami, which you
+            can download in the App Store.
+          </p>
+        </div>
+
+        <div className="mt-10">
+          <PillButton href={HOLIDAY_PARTY.rsvpUrl}>RSVP HERE</PillButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ComingSoon() {
+  return (
+    <section className="bg-section">
+      <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
+        <h2 className="heading-lg uppercase">Events coming soon</h2>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
+          Subscribe to our newsletter to be the first to hear when they&apos;re announced.
+        </p>
+        <div className="mt-10">
+          <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Events() {
+  const partyIsUpcoming = Date.now() < HOLIDAY_PARTY.endsAt.getTime();
+
   return (
     <div>
       <PageMeta
         title="Events — All's Well"
-        description="All's Well events are coming soon. Subscribe to our newsletter to hear first."
+        description={
+          partyIsUpcoming
+            ? "Join us for the All's Well Holiday Party on Sunday, December 6th at 3pm, 401 Broadway. RSVP required."
+            : "All's Well events are coming soon. Subscribe to our newsletter to hear first."
+        }
         ogDescription="What is happening at All's Well."
       />
       <section className="relative overflow-hidden">
@@ -28,18 +120,7 @@ export default function Events() {
         </h1>
       </section>
 
-      {/* No events are scheduled yet, so the page points readers to the newsletter. */}
-      <section className="bg-section">
-        <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
-          <h2 className="heading-lg uppercase">Events coming soon</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
-            Subscribe to our newsletter to be the first to hear when they&apos;re announced.
-          </p>
-          <div className="mt-10">
-            <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
-          </div>
-        </div>
-      </section>
+      {partyIsUpcoming ? <HolidayParty /> : <ComingSoon />}
     </div>
   );
 }
