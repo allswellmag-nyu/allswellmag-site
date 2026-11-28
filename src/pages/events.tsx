@@ -34,7 +34,7 @@ function HolidayParty() {
         {...reveal()}
         className="flex flex-col justify-center px-8 py-16 max-lg:px-6 max-lg:pb-14 max-lg:pt-8 lg:px-16"
       >
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-base font-bold uppercase tracking-[0.2em] text-foreground lg:text-lg">
           Upcoming event
         </p>
         <h2 className="mt-4 text-4xl display-caps uppercase max-lg:mt-3 max-lg:text-[2rem] max-lg:leading-tight lg:text-5xl">
