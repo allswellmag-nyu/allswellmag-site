@@ -79,11 +79,11 @@ function HolidayParty() {
   );
 }
 
-function ComingSoon() {
+function ComingSoon({ more = false }: { more?: boolean }) {
   return (
     <section className="bg-section">
       <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
-        <h2 className="heading-lg uppercase">Events coming soon</h2>
+        <h2 className="heading-lg uppercase">{more ? "More events" : "Events"} coming soon</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
           Subscribe to our newsletter to be the first to hear when they&apos;re announced.
         </p>
@@ -124,7 +124,8 @@ export default function Events() {
         </h1>
       </section>
 
-      {partyIsUpcoming ? <HolidayParty /> : <ComingSoon />}
+      {partyIsUpcoming && <HolidayParty />}
+      <ComingSoon more={partyIsUpcoming} />
     </div>
   );
 }
