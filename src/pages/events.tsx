@@ -21,7 +21,7 @@ const DETAILS = [
 function HolidayParty() {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2">
-      <div className="bg-section flex items-center justify-center px-8 py-12 lg:py-16">
+      <div className="flex items-center justify-center px-8 py-12 max-lg:px-5 max-lg:pb-0 max-lg:pt-8 lg:py-16">
         <img
           src="/images/holiday-party-2026.jpg"
           alt="Invitation to the All's Well Holiday Party: December 6th, 3pm, 401 Broadway. RSVP required. The more the merrier."
@@ -30,18 +30,18 @@ function HolidayParty() {
           className="w-full max-w-[460px] shadow-lg"
         />
       </div>
-      <div {...reveal()} className="flex flex-col justify-center px-8 py-16 lg:px-16">
+      <div
+        {...reveal()}
+        className="flex flex-col justify-center px-8 py-16 max-lg:px-6 max-lg:pb-14 max-lg:pt-8 lg:px-16"
+      >
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Upcoming event
         </p>
-        <h2 className="mt-4 text-4xl display-caps uppercase lg:text-5xl">
+        <h2 className="mt-4 text-4xl display-caps uppercase max-lg:mt-3 max-lg:text-[2rem] max-lg:leading-tight lg:text-5xl">
           All&apos;s Well Holiday Party
         </h2>
-        <p className="mt-2 text-sm font-bold uppercase tracking-wide text-muted-foreground">
-          Powered by Ami
-        </p>
 
-        <dl className="mt-8 space-y-3 text-lg">
+        <dl className="mt-8 space-y-3 text-lg max-lg:mt-6 max-lg:text-base">
           {DETAILS.map((d) => (
             <div key={d.label} className="flex gap-3">
               <dt className="w-20 shrink-0 font-bold uppercase tracking-wide">{d.label}</dt>
@@ -50,7 +50,7 @@ function HolidayParty() {
           ))}
         </dl>
 
-        <div className="mt-8 max-w-xl space-y-5 text-lg leading-snug">
+        <div className="mt-8 max-w-xl space-y-5 text-lg leading-snug max-lg:mt-6 max-lg:space-y-4 max-lg:text-base">
           <p>
             We will be providing snacks, drinks and dessert. The more the merrier, so feel free to
             bring friends and share with anyone who will bring the holiday spirit! We will also have
@@ -62,13 +62,17 @@ function HolidayParty() {
             take care of the rest!
           </p>
           <p>
-            <span className="font-bold">RSVP required.</span> The event is powered by Ami, which you
-            can download in the App Store.
+            <span className="font-bold">RSVP required.</span>
           </p>
         </div>
 
-        <div className="mt-10">
-          <PillButton href={HOLIDAY_PARTY.rsvpUrl}>RSVP HERE</PillButton>
+        <div className="mt-10 max-lg:mt-8">
+          <PillButton
+            href={HOLIDAY_PARTY.rsvpUrl}
+            className="max-lg:block max-lg:w-full max-lg:text-center"
+          >
+            RSVP HERE
+          </PillButton>
         </div>
       </div>
     </section>
