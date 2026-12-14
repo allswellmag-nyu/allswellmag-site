@@ -22,8 +22,8 @@ const BUNDLED: Record<PagePhotoSlot, { src: string; alt: string; position: strin
   },
   eventsHero: {
     src: "/images/events-hero.jpg",
-    alt: "Group of women laughing",
-    position: "50% 50%",
+    alt: "Five All's Well members in white tees and jeans laughing together",
+    position: "50% 24%",
   },
   interviewsHero: {
     src: "/photos/interviews-hero.jpg",
@@ -36,9 +36,9 @@ const BUNDLED: Record<PagePhotoSlot, { src: string; alt: string; position: strin
     position: "50% 50%",
   },
   getInvolved: {
-    src: "/images/eboard-group.jpg",
-    alt: "All's Well community",
-    position: "50% 50%",
+    src: "/images/get-involved.jpg",
+    alt: "Five All's Well members posing with beauty magazines, a laptop and headphones",
+    position: "50% 12%",
   },
 };
 
