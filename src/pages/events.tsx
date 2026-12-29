@@ -5,87 +5,43 @@ import { PagePhoto } from "@/components/page-photo";
 import { reveal } from "@/lib/reveal";
 import { Wordmark } from "@/components/wordmark";
 
-const HOLIDAY_PARTY = {
-  rsvpUrl: "https://api.ami.app/c?share_token=0844cdbf70ea4215adc16b0ba5c4ad5d",
-  // The listing hides itself once the party is over (end of Dec 6 in New York) and the
-  // page falls back to "Events coming soon".
-  endsAt: new Date("2026-12-07T05:00:00Z"),
-};
-
-const DETAILS = [
-  { label: "When", value: "Sunday, December 6th" },
-  { label: "Time", value: "3pm" },
-  { label: "Where", value: "401 Broadway, Suite 1912" },
-];
-
-function HolidayParty() {
+function HolidayPartyRecap() {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-2">
-      <div className="flex items-center justify-center px-8 py-12 max-lg:px-5 max-lg:pb-0 max-lg:pt-8 lg:py-16">
-        <img
-          src="/images/holiday-party-2026.jpg"
-          alt="Invitation to the All's Well Holiday Party: December 6th, 3pm, 401 Broadway. RSVP required. The more the merrier."
-          width={915}
-          height={1280}
-          className="w-full max-w-[460px] shadow-lg"
-        />
-      </div>
-      <div
-        {...reveal()}
-        className="flex flex-col justify-center px-8 py-16 max-lg:px-6 max-lg:pb-14 max-lg:pt-8 lg:px-16"
-      >
+    <section className="mx-auto max-w-[1200px] px-8 py-20 max-lg:px-5 max-lg:py-12">
+      <div {...reveal()} className="text-center">
         <p className="text-base font-bold uppercase tracking-[0.2em] text-foreground lg:text-lg">
-          Upcoming event
+          December 2026
         </p>
         <h2 className="mt-4 text-4xl display-caps uppercase max-lg:mt-3 max-lg:text-[2rem] max-lg:leading-tight lg:text-5xl">
           All&apos;s Well Holiday Party
         </h2>
-
-        <dl className="mt-8 space-y-3 text-lg max-lg:mt-6 max-lg:text-base">
-          {DETAILS.map((d) => (
-            <div key={d.label} className="flex gap-3">
-              <dt className="w-20 shrink-0 font-bold uppercase tracking-wide">{d.label}</dt>
-              <dd>{d.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-8 max-w-xl space-y-5 text-lg leading-snug max-lg:mt-6 max-lg:space-y-4 max-lg:text-base">
-          <p>
-            We will be providing snacks, drinks and dessert. The more the merrier, so feel free to
-            bring friends and share with anyone who will bring the holiday spirit! We will also have
-            products available as gifts, including a special surprise from Tarte Cosmetics.
-          </p>
-          <p>
-            <span className="font-bold">White Elephant gift exchange (optional):</span> a $5 small,
-            cute and funny exchange. To participate, just bring a wrapped $5 gift and we&apos;ll
-            take care of the rest!
-          </p>
-          <p>
-            <span className="font-bold">RSVP required.</span>
-          </p>
-        </div>
-
-        <div className="mt-10 max-lg:mt-8">
-          <PillButton
-            href={HOLIDAY_PARTY.rsvpUrl}
-            className="max-lg:block max-lg:w-full max-lg:text-center"
-          >
-            RSVP HERE
-          </PillButton>
-        </div>
       </div>
+      {/* A looping slideshow of 15 photos; visitors who prefer reduced motion get one still. */}
+      <picture>
+        <source
+          media="(prefers-reduced-motion: reduce)"
+          srcSet="/images/holiday-party-2026-recap-still.jpg"
+        />
+        <img
+          src="/images/holiday-party-2026-recap.webp"
+          alt="Photos from the All's Well Holiday Party: guests posing by the Christmas tree, chatting over holiday treats and trying beauty products"
+          width={1600}
+          height={900}
+          decoding="async"
+          className="mt-10 h-auto w-full shadow-lg max-lg:mt-8"
+        />
+      </picture>
     </section>
   );
 }
 
-function ComingSoon({ more = false }: { more?: boolean }) {
+function MoreToCome() {
   return (
     <section className="bg-section">
       <div {...reveal()} className="mx-auto max-w-[900px] px-8 py-24 text-center">
-        <h2 className="heading-lg uppercase">{more ? "More events" : "Events"} coming soon</h2>
+        <h2 className="heading-lg uppercase">More to come</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-snug">
-          Subscribe to our newsletter to be the first to hear when they&apos;re announced.
+          Subscribe to our newsletter to be the first to hear about our next events.
         </p>
         <div className="mt-10">
           <PillButton href={LINKS.newsletter}>SUBSCRIBE TO OUR NEWSLETTER</PillButton>
@@ -96,17 +52,11 @@ function ComingSoon({ more = false }: { more?: boolean }) {
 }
 
 export default function Events() {
-  const partyIsUpcoming = Date.now() < HOLIDAY_PARTY.endsAt.getTime();
-
   return (
     <div>
       <PageMeta
         title="Events — All's Well"
-        description={
-          partyIsUpcoming
-            ? "Join us for the All's Well Holiday Party on Sunday, December 6th at 3pm, 401 Broadway. RSVP required."
-            : "All's Well events are coming soon. Subscribe to our newsletter to hear first."
-        }
+        description="Photos from the All's Well Holiday Party, December 2026, with more events to come. Subscribe to our newsletter to hear first."
         ogDescription="What is happening at All's Well."
       />
       <section className="relative overflow-hidden">
@@ -124,8 +74,8 @@ export default function Events() {
         </h1>
       </section>
 
-      {partyIsUpcoming && <HolidayParty />}
-      <ComingSoon more={partyIsUpcoming} />
+      <HolidayPartyRecap />
+      <MoreToCome />
     </div>
   );
 }
